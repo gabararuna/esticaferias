@@ -83,21 +83,24 @@ export const getCompleteHolidays = async (startDate, endDate, state, city, munic
     getFixedHolidays(year).forEach(h => addHol(h.date, h.name, "Nacional"));
     getMoveableHolidays(year).forEach(h => addHol(h.date, h.name, "Nacional (Móvel)"));
     
-    // Add municipal holidays if available
-    const cityData = municipalHols[state]?.[city] || {};
-    Object.entries(cityData).forEach(([dtStr, name]) => {
-      const parts = dtStr.split('/');
-      if (parts.length === 2) {
-        const d = parseInt(parts[0]);
-        const m = parseInt(parts[1]);
-        addHol(new Date(year, m - 1, d), name, "Municipal");
-      } else if (parts.length === 3) {
-        const d = parseInt(parts[0]);
-        const m = parseInt(parts[1]);
-        const y = parseInt(parts[2]);
-        if (y === year) addHol(new Date(y, m - 1, d), name, "Municipal");
-      }
-    });
+    const addHolsFromData = (data, type) => {
+      Object.entries(data).forEach(([dtStr, name]) => {
+        const parts = dtStr.split('/');
+        if (parts.length === 2) {
+          const d = parseInt(parts[0]);
+          const m = parseInt(parts[1]);
+          addHol(new Date(year, m - 1, d), name, type);
+        } else if (parts.length === 3) {
+          const d = parseInt(parts[0]);
+          const m = parseInt(parts[1]);
+          const y = parseInt(parts[2]);
+          if (y === year) addHol(new Date(y, m - 1, d), name, type);
+        }
+      });
+    };
+
+    addHolsFromData(municipalHols[state]?.['_estado'] || {}, "Estadual");
+    addHolsFromData(municipalHols[state]?.[city] || {}, "Municipal");
   });
 
   return hols.sort((a, b) => a.date - b.date);
