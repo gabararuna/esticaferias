@@ -467,7 +467,7 @@ function renderStep3() {
                 <div class="space-y-6">
                     <h4 class="text-[10px] font-medium text-white/30 uppercase tracking-[0.2em] text-center">Melhores Sugestões</h4>
                     <div class="grid grid-cols-1 gap-4">
-                        ${options.slice(0, 5).map((op, i) => `
+                        ${options.slice(0, 20).map((op, i) => `
                             <button class="select-op text-left op-card glass-card-interactive group relative overflow-hidden" data-idx="${i}">
                                 <div class="z-10">
                                     <div class="flex items-center gap-3 mb-2">

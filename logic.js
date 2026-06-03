@@ -119,20 +119,22 @@ export const getRestDays = (start, end) => {
 
 export const isValidStart = (date, hols, rests, selectedOps = []) => {
   const dStr = (d, offset = 0) => {
-    const date = new Date(d);
-    date.setDate(date.getDate() + offset);
-    return toYmd(date);
+    const d2 = new Date(d);
+    d2.setDate(d2.getDate() + offset);
+    return toYmd(d2);
   };
 
-  const isHolidayOrRest = (d) => hols[d] || rests.has(d);
+  const isHoliday = (d) => !!hols[d];
+  const isRest = (d) => rests.has(d);
 
-  // Can't start on holiday/rest day
-  if (isHolidayOrRest(dStr(date))) return false;
-  // Can't start 1 or 2 days before holiday/rest day (CLT rule)
-  if (isHolidayOrRest(dStr(date, 1))) return false;
-  if (isHolidayOrRest(dStr(date, 2))) return false;
+  // Can't start on holiday or rest day
+  if (isHoliday(dStr(date)) || isRest(dStr(date))) return false;
+  // CLT Art. 135: can't start on the day immediately before DSR (e.g., Saturday)
+  if (isRest(dStr(date, 1))) return false;
+  // Convention: can't start 1 or 2 days before a national holiday
+  if (isHoliday(dStr(date, 1))) return false;
+  if (isHoliday(dStr(date, 2))) return false;
 
-  // Check overlap with selected
   for (const op of selectedOps) {
     if (date >= op.start && date <= op.end) return false;
   }
