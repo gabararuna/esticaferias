@@ -37,29 +37,30 @@ export const getMoveableHolidays = (year) => {
   };
 
   return [
-    { date: addDays(easter, -48), name: "Carnaval (Segunda)" },
-    { date: addDays(easter, -47), name: "Carnaval (Terça)" },
-    { date: addDays(easter, -46), name: "Quarta-Feira de Cinzas" },
-    { date: addDays(easter, -2), name: "Sexta-Feira Santa" },
-    { date: easter, name: "Páscoa" },
-    { date: addDays(easter, 60), name: "Corpus Christi" },
+    { date: addDays(easter, -48), name: "Carnaval (Segunda-feira)",  facultativo: true  },
+    { date: addDays(easter, -47), name: "Carnaval (Terça-feira)",    facultativo: true  },
+    { date: addDays(easter, -46), name: "Quarta-Feira de Cinzas",    facultativo: true  },
+    { date: addDays(easter, -2),  name: "Sexta-Feira Santa",         facultativo: false },
+    { date: easter,               name: "Páscoa",                    facultativo: true  },
+    { date: addDays(easter, 60),  name: "Corpus Christi",            facultativo: true  },
   ];
 };
 
 export const getFixedHolidays = (year) => {
   return [
-    { m: 1, d: 1, name: "Confraternização Universal" },
-    { m: 4, d: 21, name: "Tiradentes" },
-    { m: 5, d: 1, name: "Dia do Trabalho" },
-    { m: 9, d: 7, name: "Independência do Brasil" },
-    { m: 10, d: 12, name: "Nossa Senhora Aparecida" },
-    { m: 11, d: 2, name: "Finados" },
-    { m: 11, d: 15, name: "Proclamação da República" },
-    { m: 11, d: 20, name: "Dia da Consciência Negra" },
-    { m: 12, d: 25, name: "Natal" },
+    { m: 1,  d: 1,  name: "Confraternização Universal"    },
+    { m: 4,  d: 21, name: "Tiradentes"                    },
+    { m: 5,  d: 1,  name: "Dia do Trabalho"               },
+    { m: 9,  d: 7,  name: "Independência do Brasil"       },
+    { m: 10, d: 12, name: "Nossa Senhora Aparecida"        },
+    { m: 11, d: 2,  name: "Finados"                       },
+    { m: 11, d: 15, name: "Proclamação da República"      },
+    { m: 11, d: 20, name: "Dia da Consciência Negra"      },
+    { m: 12, d: 25, name: "Natal"                         },
   ].map(h => ({
     date: new Date(year, h.m - 1, h.d),
-    name: h.name
+    name: h.name,
+    facultativo: false
   }));
 };
 
@@ -71,30 +72,48 @@ export const getCompleteHolidays = async (startDate, endDate, state, city, munic
   }
 
   const seen = new Set();
-  const addHol = (date, name, type) => {
+  const addHol = (date, name, type, facultativo = false) => {
     const key = toYmd(date);
     if (date >= startDate && date <= endDate && !seen.has(key)) {
-      hols.push({ date: new Date(date), name, type });
+      hols.push({ date: new Date(date), name, type, facultativo });
       seen.add(key);
     }
   };
 
+  // Parse a JSON value: plain string or "~Name" (ponto facultativo)
+  const parseEntry = (raw) => {
+    if (typeof raw === 'object' && raw !== null) {
+      return { name: raw.name, facultativo: !!raw.pf };
+    }
+    const facultativo = raw.startsWith('~');
+    return { name: facultativo ? raw.slice(1) : raw, facultativo };
+  };
+
   years.forEach(year => {
-    getFixedHolidays(year).forEach(h => addHol(h.date, h.name, "Nacional"));
-    getMoveableHolidays(year).forEach(h => addHol(h.date, h.name, "Nacional (Móvel)"));
-    
+    getFixedHolidays(year).forEach(h => addHol(h.date, h.name, "Nacional", h.facultativo));
+    getMoveableHolidays(year).forEach(h => addHol(h.date, h.name, "Nacional (Móvel)", h.facultativo));
+
+    // ES: Nossa Senhora da Penha — Monday 8 days after Easter (Lei Estadual 11.010/2019)
+    if (state === 'ES') {
+      const easter = getEaster(year);
+      const penha = new Date(easter);
+      penha.setDate(penha.getDate() + 8);
+      addHol(penha, "Nossa Senhora da Penha", "Estadual", false);
+    }
+
     const addHolsFromData = (data, type) => {
-      Object.entries(data).forEach(([dtStr, name]) => {
+      Object.entries(data).forEach(([dtStr, raw]) => {
+        const { name, facultativo } = parseEntry(raw);
         const parts = dtStr.split('/');
         if (parts.length === 2) {
           const d = parseInt(parts[0]);
           const m = parseInt(parts[1]);
-          addHol(new Date(year, m - 1, d), name, type);
+          addHol(new Date(year, m - 1, d), name, type, facultativo);
         } else if (parts.length === 3) {
           const d = parseInt(parts[0]);
           const m = parseInt(parts[1]);
           const y = parseInt(parts[2]);
-          if (y === year) addHol(new Date(y, m - 1, d), name, type);
+          if (y === year) addHol(new Date(y, m - 1, d), name, type, facultativo);
         }
       });
     };

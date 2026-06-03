@@ -268,26 +268,29 @@ function renderStep2() {
                 <div class="w-10 h-10 rounded-full bg-[#00BFA5]/10 flex items-center justify-center text-[#00BFA5] text-sm font-medium">02</div>
                 <h3 class="text-xl">Gerenciar Feriados</h3>
             </div>
-            <button id="btn-back-2" class="text-[11px] uppercase tracking-widest text-white/40 hover:text-white flex items-center gap-2 transition-colors">
+            <button id="btn-back-2" class="text-[11px] uppercase tracking-widest text-white/60 hover:text-white flex items-center gap-2 transition-colors">
                 <i data-lucide="arrow-left" class="w-3 h-3"></i> Voltar
             </button>
         </div>
 
-        <p class="text-sm text-white/40 mb-8 font-light">Desmarque os feriados que você deseja desconsiderar no cálculo.</p>
+        <p class="text-sm text-white/60 mb-8 font-light">Desmarque os feriados que você deseja desconsiderar no cálculo.</p>
 
         <div class="space-y-4 mb-10">
             ${state.holidays.length > 0 ? state.holidays.map((h, i) => `
                 <div class="flex items-center justify-between p-5 bg-white/[0.02] border border-white/5 rounded-xl hover:border-[#00BFA5]/20 transition-colors">
-                    <div class="flex flex-col gap-1">
-                        <span class="text-sm font-medium text-white">${h.name}</span>
-                        <span class="text-[10px] text-white/30 uppercase tracking-wider">${h.date.toLocaleDateString('pt-BR')} • ${h.type}</span>
+                    <div class="flex flex-col gap-1.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-sm font-medium text-white">${h.name}</span>
+                            ${h.facultativo ? `<span class="px-2 py-0.5 bg-amber-400/10 text-amber-300 text-[9px] font-semibold rounded-full border border-amber-400/20 uppercase tracking-wider">Ponto Facultativo</span>` : ''}
+                        </div>
+                        <span class="text-[10px] text-white/50 uppercase tracking-wider">${h.date.toLocaleDateString('pt-BR')} • ${h.type}</span>
                     </div>
-                    <label class="premium-toggle">
+                    <label class="premium-toggle ml-4 shrink-0">
                         <input type="checkbox" value="${i}" checked class="hol-toggle">
                         <span class="toggle-slider"></span>
                     </label>
                 </div>
-            `).join('') : '<p class="text-center py-10 text-white/30 text-sm italic font-light">Nenhum feriado encontrado neste período.</p>'}
+            `).join('') : '<p class="text-center py-10 text-white/50 text-sm italic font-light">Nenhum feriado encontrado neste período.</p>'}
         </div>
 
         <button id="btn-next-2" class="w-full glass-btn btn-primary py-4 text-sm uppercase tracking-widest">
@@ -385,20 +388,20 @@ function renderStep3() {
                 <h4 class="text-[10px] font-medium text-[#00BFA5] uppercase tracking-[0.2em] text-center">Planejamento Finalizado</h4>
                 <div class="grid grid-cols-3 gap-4 py-2">
                      <div class="text-center">
-                         <span class="block text-[10px] uppercase text-white/30 mb-1">Solicitado</span>
-                         <span class="text-2xl font-light text-white">${usedDays} <span class="text-[10px] font-light text-white/30">dias</span></span>
+                         <span class="block text-[10px] uppercase text-white/50 mb-1">Solicitado</span>
+                         <span class="text-2xl font-light text-white">${usedDays} <span class="text-[10px] font-light text-white/50">dias</span></span>
                      </div>
                      <div class="text-center">
-                         <span class="block text-[10px] uppercase text-white/30 mb-1">Folga Real</span>
+                         <span class="block text-[10px] uppercase text-white/50 mb-1">Folga Real</span>
                          <span class="text-2xl font-medium text-[#00BFA5]">${totalFolga} <span class="text-[10px] font-light text-[#00BFA5]/50">dias</span></span>
                      </div>
                      <div class="text-center">
-                         <span class="block text-[10px] uppercase text-white/30 mb-1">Abono</span>
-                         <span class="text-2xl font-light text-white">${abonoDays} <span class="text-[10px] font-light text-white/30">dias</span></span>
+                         <span class="block text-[10px] uppercase text-white/50 mb-1">Abono</span>
+                         <span class="text-2xl font-light text-white">${abonoDays} <span class="text-[10px] font-light text-white/50">dias</span></span>
                      </div>
                 </div>
                 <div class="pt-4 border-t border-white/5 text-center">
-                    <p class="text-[10px] text-white/30 leading-relaxed font-light italic">
+                    <p class="text-[10px] text-white/50 leading-relaxed font-light italic">
                          Você receberá o Terço Constitucional sobre 30 dias + pagamento dos ${abonoDays} dias de abono.
                     </p>
                 </div>
@@ -407,14 +410,14 @@ function renderStep3() {
     } else {
         metricsHtml = `
             <div class="p-6 bg-white/[0.02] border border-white/5 rounded-2xl space-y-6">
-                <h4 class="text-[10px] font-medium text-white/30 uppercase tracking-[0.2em] text-center">Planejamento Atual</h4>
+                <h4 class="text-[10px] font-medium text-white/50 uppercase tracking-[0.2em] text-center">Planejamento Atual</h4>
                 <div class="grid grid-cols-2 gap-8 py-2">
                      <div class="text-center">
-                         <span class="block text-[10px] uppercase text-white/30 mb-1">Total Solicitado</span>
-                         <span class="text-3xl font-light text-white">${usedDays} <span class="text-sm font-light text-white/30">dias</span></span>
+                         <span class="block text-[10px] uppercase text-white/50 mb-1">Total Solicitado</span>
+                         <span class="text-3xl font-light text-white">${usedDays} <span class="text-sm font-light text-white/50">dias</span></span>
                      </div>
                      <div class="text-center">
-                         <span class="block text-[10px] uppercase text-white/30 mb-1">Descanso Efetivo</span>
+                         <span class="block text-[10px] uppercase text-white/50 mb-1">Descanso Efetivo</span>
                          <span class="text-3xl font-light text-[#00BFA5]">${totalFolga} <span class="text-sm font-light text-[#00BFA5]/50">dias</span></span>
                      </div>
                 </div>
@@ -430,7 +433,7 @@ function renderStep3() {
                     <h3 class="text-xl">${isDone ? 'Resultado Final' : 'Definir Períodos'}</h3>
                 </div>
                 <div class="text-right">
-                    <span class="block text-[10px] uppercase tracking-[0.2em] text-white/30 font-medium mb-1">Saldo Remanescente</span>
+                    <span class="block text-[10px] uppercase tracking-[0.2em] text-white/50 font-medium mb-1">Saldo Remanescente</span>
                     <span class="text-xl font-medium text-white">${state.saldo} / ${state.config.total} dias</span>
                 </div>
             </div>
@@ -440,24 +443,24 @@ function renderStep3() {
             ${state.selectedOps.length > 0 ? `
                 <div class="space-y-4">
                     <div class="flex items-center justify-between">
-                         <span class="text-[10px] font-medium text-white/30 uppercase tracking-[0.2em]">Roteiro Selecionado</span>
+                         <span class="text-[10px] font-medium text-white/50 uppercase tracking-[0.2em]">Roteiro Selecionado</span>
                     </div>
                     ${state.selectedOps.map((op, i) => `
                         <div class="op-card group border-l-2 border-[#00BFA5]/50 bg-white/[0.01]">
                             <div>
                                 <p class="text-sm font-medium text-white">${op.length} dias de férias</p>
                                 <div class="flex flex-col gap-1 mt-2">
-                                    <p class="text-[11px] text-white/30 flex items-center gap-2">
+                                    <p class="text-[11px] text-white/50 flex items-center gap-2">
                                         <i data-lucide="building-2" class="w-3 h-3"></i> 
                                         RH: ${op.start.toLocaleDateString('pt-BR')} — ${op.end.toLocaleDateString('pt-BR')}
                                     </p>
-                                    <p class="text-[11px] text-white/30 flex items-center gap-2">
+                                    <p class="text-[11px] text-white/50 flex items-center gap-2">
                                         <i data-lucide="calendar-heart" class="w-3 h-3"></i> 
                                         Folga real: ${op.actualStart.toLocaleDateString('pt-BR')} — ${op.actualEnd.toLocaleDateString('pt-BR')}
                                     </p>
                                 </div>
                             </div>
-                            <button class="remove-op p-2 text-white/10 hover:text-red-400 transition-colors" data-idx="${i}">
+                            <button class="remove-op p-2 text-white/25 hover:text-red-400 transition-colors" data-idx="${i}">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
                         </div>
@@ -471,7 +474,7 @@ function renderStep3() {
                 const hasMore = remaining > 0;
                 return `
                 <div class="space-y-6">
-                    <h4 class="text-[10px] font-medium text-white/30 uppercase tracking-[0.2em] text-center">Melhores Sugestões</h4>
+                    <h4 class="text-[10px] font-medium text-white/50 uppercase tracking-[0.2em] text-center">Melhores Sugestões</h4>
                     <div id="options-grid" class="grid grid-cols-1 gap-4">
                         ${visibleOps.map((op, i) => `
                             <button class="select-op text-left op-card glass-card-interactive group relative overflow-hidden" data-idx="${i}">
@@ -481,17 +484,17 @@ function renderStep3() {
                                         <span class="px-2 py-0.5 bg-[#00BFA5]/10 text-[#00BFA5] text-[10px] font-medium rounded-full">+${op.gain} extra</span>
                                     </div>
                                     <div class="flex flex-col gap-1">
-                                        <p class="text-[11px] text-white/30 flex items-center gap-2">
+                                        <p class="text-[11px] text-white/50 flex items-center gap-2">
                                             <i data-lucide="building-2" class="w-3 h-3"></i>
                                             Sugestão RH: ${op.start.toLocaleDateString('pt-BR')} — ${op.end.toLocaleDateString('pt-BR')}
                                         </p>
-                                        <p class="text-[11px] text-white/30 flex items-center gap-2">
+                                        <p class="text-[11px] text-white/50 flex items-center gap-2">
                                             <i data-lucide="calendar-heart" class="w-3 h-3"></i>
                                             Período de folga: ${op.actualStart.toLocaleDateString('pt-BR')} — ${op.actualEnd.toLocaleDateString('pt-BR')}
                                         </p>
                                     </div>
                                 </div>
-                                <i data-lucide="plus-circle" class="w-5 h-5 text-white/10 group-hover:text-[#00BFA5] transition-all"></i>
+                                <i data-lucide="plus-circle" class="w-5 h-5 text-white/25 group-hover:text-[#00BFA5] transition-all"></i>
                             </button>
                         `).join('')}
                     </div>

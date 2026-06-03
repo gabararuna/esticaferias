@@ -125,6 +125,10 @@
         "Urupá": {
             "13/02": "Feriado Municipal",
             "24/06": "Feriado Municipal"
+        },
+        "_estado": {
+            "04/01": "Instalação do Estado de Rondônia",
+            "18/06": "Dia do Evangélico"
         }
     },
     "AC": {
@@ -211,6 +215,10 @@
         },
         "Porto Acre": {
             "06/09": "Feriado Municipal"
+        },
+        "_estado": {
+            "15/06": "Aniversário do Estado do Acre",
+            "17/11": "Assinatura do Tratado de Petrópolis"
         }
     },
     "AM": {
@@ -346,6 +354,9 @@
         "Urucará": {
             "12/05": "Feriado Municipal",
             "26/07": "Feriado Municipal"
+        },
+        "_estado": {
+            "05/09": "Elevação do Amazonas à Categoria de Província"
         }
     },
     "RR": {
@@ -373,6 +384,9 @@
         "São João da Baliza": {
             "24/06": "Feriado Municipal",
             "01/07": "Feriado Municipal"
+        },
+        "_estado": {
+            "05/10": "Criação do Estado de Roraima"
         }
     },
     "PA": {
@@ -415,7 +429,7 @@
             "03/12": "Feriado Municipal"
         },
         "Belém": {
-            "12/01": "Aniversário de Belém",
+            "12/01": "~Aniversário de Belém",
             "08/12": "Nossa Senhora da Conceição"
         },
         "Benevides": {
@@ -697,6 +711,9 @@
         },
         "Xinguara": {
             "13/05": "Feriado Municipal"
+        },
+        "_estado": {
+            "15/08": "Adesão do Grão-Pará à Independência do Brasil"
         }
     },
     "AP": {
@@ -725,6 +742,9 @@
         "Santana": {
             "26/07": "Feriado Municipal",
             "17/12": "Feriado Municipal"
+        },
+        "_estado": {
+            "13/09": "Criação do Território Federal do Amapá"
         }
     },
     "TO": {
@@ -875,6 +895,9 @@
             "29/09": "Feriado Municipal",
             "14/11": "Feriado Municipal",
             "30/11": "Feriado Municipal"
+        },
+        "_estado": {
+            "05/10": "Criação do Estado do Tocantins"
         }
     },
     "MA": {
@@ -1618,6 +1641,9 @@
         },
         "Valença do Piauí": {
             "20/09": "Feriado Municipal"
+        },
+        "_estado": {
+            "19/10": "Dia do Piauí"
         }
     },
     "CE": {
@@ -1785,7 +1811,6 @@
         },
         "Fortaleza": {
             "19/03": "São José",
-            "13/04": "Aniversário de Fortaleza",
             "15/08": "Nossa Senhora da Assunção"
         },
         "Fortim": {
@@ -2158,6 +2183,9 @@
         "Viçosa do Ceará": {
             "14/08": "Feriado Municipal",
             "15/08": "Feriado Municipal"
+        },
+        "_estado": {
+            "19/03": "Dia de São José"
         }
     },
     "RN": {
@@ -2400,6 +2428,9 @@
         "Upanema": {
             "16/09": "Feriado Municipal",
             "16/11": "Feriado Municipal"
+        },
+        "_estado": {
+            "03/10": "Dia dos Mártires de Cunhaú e Uruaçu"
         }
     },
     "PB": {
@@ -2844,6 +2875,9 @@
             "24/06": "Feriado Municipal",
             "29/06": "Feriado Municipal",
             "24/09": "Feriado Municipal"
+        },
+        "_estado": {
+            "05/08": "Fundação do Estado da Paraíba"
         }
     },
     "PE": {
@@ -3471,6 +3505,9 @@
             "17/01": "Santo Antão",
             "06/05": "Aniversário da cidade",
             "03/08": "Batalha das Tabocas"
+        },
+        "_estado": {
+            "06/03": "Revolução Pernambucana de 1817"
         }
     },
     "AL": {
@@ -3730,6 +3767,9 @@
         "Viçosa": {
             "02/02": "Feriado Municipal",
             "13/10": "Aniversário da Cidade"
+        },
+        "_estado": {
+            "16/09": "Emancipação Política de Alagoas"
         }
     },
     "SE": {
@@ -3976,6 +4016,9 @@
             "06/02": "Feriado Municipal",
             "24/06": "Feriado Municipal",
             "12/12": "Feriado Municipal"
+        },
+        "_estado": {
+            "08/07": "Independência de Sergipe"
         }
     },
     "BA": {
@@ -5526,6 +5569,9 @@
         "Xique-Xique": {
             "13/06": "Dia de Santo Antônio",
             "08/12": "Feriado Municipal"
+        },
+        "_estado": {
+            "02/07": "Independência da Bahia"
         }
     },
     "MG": {
@@ -8072,7 +8118,8 @@
             "20/01": "Feriado Municipal",
             "30/05": "Feriado Municipal",
             "17/12": "Feriado Municipal"
-        }
+        },
+        "_estado": {}
     },
     "ES": {
         "Afonso Cláudio": {
@@ -8392,7 +8439,8 @@
         "Vitória": {
             "13/04": "Nossa Senhora da Penha",
             "08/09": "Nossa Senhora da Vitória"
-        }
+        },
+        "_estado": {}
     },
     "RJ": {
         "Angra dos Reis": {
@@ -8674,8 +8722,7 @@
         },
         "Rio de Janeiro": {
             "20/01": "Dia de São Sebastião, Padroeiro da cidade",
-            "17/02": "Terça-feira de Carnaval",
-            "23/04": "Dia de São Jorge"
+            "17/02": "Terça-feira de Carnaval"
         },
         "Santa Maria Madalena": {
             "08/06": "Feriado Municipal",
@@ -8782,6 +8829,9 @@
             "23/04": "Feriado Municipal",
             "13/06": "Santo Antônio",
             "17/07": "Feriado Municipal"
+        },
+        "_estado": {
+            "23/04": "Dia de São Jorge"
         }
     },
     "SP": {
@@ -10757,8 +10807,7 @@
             "29/09": "Feriado Municipal"
         },
         "São Paulo": {
-            "25/01": "Aniversário da Cidade",
-            "20/11": "Dia da Consciência Negra"
+            "25/01": "Aniversário da Cidade"
         },
         "São Pedro": {
             "22/02": "Feriado Municipal",
@@ -11027,6 +11076,9 @@
         "Estiva Gerbi": {
             "19/03": "São José",
             "19/05": "Feriado Municipal"
+        },
+        "_estado": {
+            "09/07": "Revolução Constitucionalista de 1932"
         }
     },
     "PR": {
@@ -12379,7 +12431,8 @@
         "Xambrê": {
             "16/07": "Feriado Municipal",
             "26/07": "Feriado Municipal"
-        }
+        },
+        "_estado": {}
     },
     "SC": {
         "Abdon Batista": {
@@ -13227,6 +13280,9 @@
         "Xaxim": {
             "20/02": "Feriado Municipal",
             "21/06": "Feriado Municipal"
+        },
+        "_estado": {
+            "11/08": "Data Magna de Santa Catarina"
         }
     },
     "RS": {
@@ -14532,6 +14588,9 @@
         "Xangri-lá": {
             "26/03": "Feriado Municipal",
             "29/06": "Feriado Municipal"
+        },
+        "_estado": {
+            "20/09": "Dia do Gaúcho"
         }
     },
     "MS": {
@@ -14829,6 +14888,9 @@
             "20/06": "Feriado Municipal",
             "12/09": "Feriado Municipal",
             "08/12": "Feriado Municipal"
+        },
+        "_estado": {
+            "11/10": "Criação do Estado de Mato Grosso do Sul"
         }
     },
     "MT": {
@@ -15166,7 +15228,8 @@
         "Nova Monte Verde": {
             "13/06": "Dia de Santo Antônio",
             "19/08": "Feriado Municipal"
-        }
+        },
+        "_estado": {}
     },
     "GO": {
         "Abadiânia": {
@@ -15832,7 +15895,14 @@
         "Vicentinópolis": {
             "20/01": "Feriado Municipal",
             "10/06": "Feriado Municipal"
+        },
+        "_estado": {
+            "24/10": "Data Magna do Estado de Goiás"
         }
     },
-    "DF": {}
+    "DF": {
+        "_estado": {
+            "30/11": "Dia do Evangélico"
+        }
+    }
 }
