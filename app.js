@@ -67,7 +67,8 @@ const state = {
     holidays: [],
     activeHolidays: {},
     selectedOps: [],
-    saldo: 30
+    saldo: 30,
+    optionsVisible: 10
 };
 
 // --- Initialization ---
@@ -319,6 +320,7 @@ function renderStep2() {
 
 function goToStep3() {
     state.step = 3;
+    state.optionsVisible = 10;
     updateStepHeader(3);
     renderStep3();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -463,11 +465,15 @@ function renderStep3() {
                 </div>
             ` : ''}
 
-            ${!isDone ? `
+            ${!isDone ? (() => {
+                const visibleOps = options.slice(0, state.optionsVisible);
+                const remaining = options.length - state.optionsVisible;
+                const hasMore = remaining > 0;
+                return `
                 <div class="space-y-6">
                     <h4 class="text-[10px] font-medium text-white/30 uppercase tracking-[0.2em] text-center">Melhores Sugestões</h4>
-                    <div class="grid grid-cols-1 gap-4">
-                        ${options.slice(0, 20).map((op, i) => `
+                    <div id="options-grid" class="grid grid-cols-1 gap-4">
+                        ${visibleOps.map((op, i) => `
                             <button class="select-op text-left op-card glass-card-interactive group relative overflow-hidden" data-idx="${i}">
                                 <div class="z-10">
                                     <div class="flex items-center gap-3 mb-2">
@@ -489,8 +495,15 @@ function renderStep3() {
                             </button>
                         `).join('')}
                     </div>
+                    ${hasMore ? `
+                        <button id="btn-show-more" class="glass-btn w-full py-3 text-[11px] uppercase tracking-widest flex items-center justify-center gap-2">
+                            <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                            Mostrar mais ${Math.min(10, remaining)} opções
+                        </button>
+                    ` : ''}
                 </div>
-            ` : ''}
+                `;
+            })() : ''}
 
             <div class="pt-10 border-t border-white/5 flex gap-4">
                 <button id="btn-restart" class="flex-1 glass-btn py-3 uppercase tracking-widest text-[11px]">
@@ -507,6 +520,7 @@ function renderStep3() {
             state.selectedOps.push(op);
             state.selectedOps.sort((a, b) => a.start - b.start);
             state.saldo -= op.length;
+            state.optionsVisible = 10;
             renderStep3();
         };
     });
@@ -516,9 +530,18 @@ function renderStep3() {
             const idx = parseInt(btn.dataset.idx);
             const op = state.selectedOps.splice(idx, 1)[0];
             state.saldo += op.length;
+            state.optionsVisible = 10;
             renderStep3();
         };
     });
+
+    const showMoreBtn = document.getElementById('btn-show-more');
+    if (showMoreBtn) {
+        showMoreBtn.onclick = () => {
+            state.optionsVisible += 10;
+            renderStep3();
+        };
+    }
 
     document.getElementById('btn-restart').onclick = () => {
         state.step = 1;
