@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A0A09" />
+    <script src="theme-init.js"></script>
     <title>Estica Férias | Maximize suas férias!</title>
     <meta name="description"
         content="Planeje suas férias de forma inteligente. Cruzamos seu saldo de dias com feriados nacionais, estaduais e municipais para você folgar o máximo possível.">
@@ -13,37 +15,94 @@
     <meta property="og:description" content="Maximize seus dias de descanso cruzando feriados com seu saldo de férias.">
     <meta property="og:type" content="website">
 
+    <!-- Fonts & Icon -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
     <!-- Scripts & Styles -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4059018857698196"
          crossorigin="anonymous"></script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="numera-tokens.css">
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
-<body>
+<body class="min-h-screen flex flex-col">
+    <!-- TopBar (.glass-bar) -->
+    <header class="glass-bar numera-topbar">
+        <div class="numera-topbar-inner">
+            <a href="index.html" class="topbar-brand" aria-label="Estica Férias — Início">
+                <svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path d="M 34.52 11.78 Q 34.80 11.50 35.20 11.50 L 52.10 11.50 Q 52.50 11.50 52.50 11.90 L 52.50 28.80 Q 52.50 29.20 52.22 29.48 L 42.08 39.62 Q 41.80 39.90 41.80 39.50 L 41.80 22.60 Q 41.80 22.20 41.40 22.20 L 24.50 22.20 Q 24.10 22.20 24.38 21.92 Z" fill="currentColor" />
+                    <path d="M 29.48 52.22 Q 29.20 52.50 28.80 52.50 L 11.90 52.50 Q 11.50 52.50 11.50 52.10 L 11.50 35.20 Q 11.50 34.80 11.78 34.52 L 21.92 24.38 Q 22.20 24.10 22.20 24.50 L 22.20 41.40 Q 22.20 41.80 22.60 41.80 L 39.50 41.80 Q 39.90 41.80 39.62 42.08 Z" fill="currentColor" />
+                </svg>
+                <span class="wordmark text-[17px]">Estica Férias</span>
+            </a>
+
+            <nav class="topbar-nav-group" aria-label="Navegação principal">
+                <a href="index.html" class="nav-link active" aria-current="page">Calculadora</a>
+                <a href="metodologia.html" class="nav-link">Metodologia</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <a href="https://gruponumera.com" target="_blank" rel="noopener noreferrer" class="endorsement-pill">
+                    <svg width="14" height="14" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <path d="M 34.52 11.78 Q 34.80 11.50 35.20 11.50 L 52.10 11.50 Q 52.50 11.50 52.50 11.90 L 52.50 28.80 Q 52.50 29.20 52.22 29.48 L 42.08 39.62 Q 41.80 39.90 41.80 39.50 L 41.80 22.60 Q 41.80 22.20 41.40 22.20 L 24.50 22.20 Q 24.10 22.20 24.38 21.92 Z" fill="currentColor" />
+                        <path d="M 29.48 52.22 Q 29.20 52.50 28.80 52.50 L 11.90 52.50 Q 11.50 52.50 11.50 52.10 L 11.50 35.20 Q 11.50 34.80 11.78 34.52 L 21.92 24.38 Q 22.20 24.10 22.20 24.50 L 22.20 41.40 Q 22.20 41.80 22.60 41.80 L 39.50 41.80 Q 39.90 41.80 39.62 42.08 Z" fill="currentColor" />
+                    </svg>
+                    <span>Ecossistema Numera</span>
+                </a>
+
+                <button type="button" data-theme-toggle class="theme-toggle-btn" aria-label="Alternar tema">
+                    <span data-theme-icon></span>
+                    <span data-theme-label class="hidden sm:inline">Algodão</span>
+                </button>
+
+                <button type="button" id="mobile-menu-btn" class="mobile-menu-trigger" aria-label="Abrir menu" aria-expanded="false">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
     <!-- ========== WELCOME SCREEN ========== -->
     <div id="welcome-screen" class="welcome-screen">
-        <!-- Background effects -->
         <div class="welcome-bg-gradient"></div>
         <div class="welcome-bg-grid"></div>
 
-        <!-- Mouse-responsive orb -->
-        <div id="welcome-orb" class="welcome-orb"></div>
-
         <!-- Content -->
         <div class="welcome-content">
-            <a href="https://www.gruponumera.com" target="_blank" rel="noopener noreferrer" class="welcome-badge">
-                Desenvolvido por Numera
+            <div class="welcome-origin-mark" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+                    <g class="origin-crosshair" stroke="currentColor" stroke-width="0.75">
+                        <line x1="32" y1="6" x2="32" y2="58" stroke-dasharray="2 3" />
+                        <line x1="6" y1="32" x2="58" y2="32" stroke-dasharray="2 3" />
+                    </g>
+                    <path class="origin-ne" d="M 34.52 11.78 Q 34.80 11.50 35.20 11.50 L 52.10 11.50 Q 52.50 11.50 52.50 11.90 L 52.50 28.80 Q 52.50 29.20 52.22 29.48 L 42.08 39.62 Q 41.80 39.90 41.80 39.50 L 41.80 22.60 Q 41.80 22.20 41.40 22.20 L 24.50 22.20 Q 24.10 22.20 24.38 21.92 Z" fill="currentColor" />
+                    <path class="origin-sw" d="M 29.48 52.22 Q 29.20 52.50 28.80 52.50 L 11.90 52.50 Q 11.50 52.50 11.50 52.10 L 11.50 35.20 Q 11.50 34.80 11.78 34.52 L 21.92 24.38 Q 22.20 24.10 22.20 24.50 L 22.20 41.40 Q 22.20 41.80 22.60 41.80 L 39.50 41.80 Q 39.90 41.80 39.62 42.08 Z" fill="currentColor" />
+                </svg>
+            </div>
+
+            <a href="https://gruponumera.com" target="_blank" rel="noopener noreferrer" class="welcome-badge">
+                <svg width="13" height="13" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path d="M 34.52 11.78 Q 34.80 11.50 35.20 11.50 L 52.10 11.50 Q 52.50 11.50 52.50 11.90 L 52.50 28.80 Q 52.50 29.20 52.22 29.48 L 42.08 39.62 Q 41.80 39.90 41.80 39.50 L 41.80 22.60 Q 41.80 22.20 41.40 22.20 L 24.50 22.20 Q 24.10 22.20 24.38 21.92 Z" fill="currentColor" />
+                    <path d="M 29.48 52.22 Q 29.20 52.50 28.80 52.50 L 11.90 52.50 Q 11.50 52.50 11.50 52.10 L 11.50 35.20 Q 11.50 34.80 11.78 34.52 L 21.92 24.38 Q 22.20 24.10 22.20 24.50 L 22.20 41.40 Q 22.20 41.80 22.60 41.80 L 39.50 41.80 Q 39.90 41.80 39.62 42.08 Z" fill="currentColor" />
+                </svg>
+                <span>Por Numera</span>
             </a>
-            <h1 class="shimmer-teal welcome-title">Estica Férias</h1>
+
+            <h1 class="wordmark welcome-title">Estica Férias</h1>
             <p class="welcome-subtitle">
                 Maximize seus dias de descanso cruzando feriados com seu saldo de férias.
             </p>
-            <button id="welcome-cta" class="welcome-start-btn">
+            <button id="welcome-cta" type="button" class="welcome-start-btn">
                 Começar
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
@@ -53,9 +112,6 @@
 
     <!-- ========== APP (hidden until welcome is dismissed) ========== -->
     <div id="app-body" class="app-body-hidden">
-        <!-- Orb Background -->
-        <div class="orb-container"></div>
-
         <div class="ads-layout-wrapper">
 
             <!-- Sidebar Esquerdo (desktop ≥ 1280px only) -->
@@ -70,7 +126,7 @@
                 </div>
             </aside>
 
-            <main class="flex-1 max-w-4xl mx-auto w-full px-6 pt-12 pb-20">
+            <main class="flex-1 max-w-4xl mx-auto w-full px-6 pt-10 pb-20">
             <!-- Persistent header (always visible above steps) -->
             <header class="app-header" id="app-header">
                 <!-- Mobile horizontal ad (hidden on desktop via CSS) -->
@@ -84,10 +140,14 @@
                          data-full-width-responsive="true"></ins>
                 </div>
 
-                <a href="https://www.gruponumera.com" target="_blank" rel="noopener noreferrer" class="app-author-btn">
-                    Desenvolvido por Numera
+                <a href="https://gruponumera.com" target="_blank" rel="noopener noreferrer" class="app-author-btn">
+                    <svg width="13" height="13" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <path d="M 34.52 11.78 Q 34.80 11.50 35.20 11.50 L 52.10 11.50 Q 52.50 11.50 52.50 11.90 L 52.50 28.80 Q 52.50 29.20 52.22 29.48 L 42.08 39.62 Q 41.80 39.90 41.80 39.50 L 41.80 22.60 Q 41.80 22.20 41.40 22.20 L 24.50 22.20 Q 24.10 22.20 24.38 21.92 Z" fill="currentColor" />
+                        <path d="M 29.48 52.22 Q 29.20 52.50 28.80 52.50 L 11.90 52.50 Q 11.50 52.50 11.50 52.10 L 11.50 35.20 Q 11.50 34.80 11.78 34.52 L 21.92 24.38 Q 22.20 24.10 22.20 24.50 L 22.20 41.40 Q 22.20 41.80 22.60 41.80 L 39.50 41.80 Q 39.90 41.80 39.62 42.08 Z" fill="currentColor" />
+                    </svg>
+                    <span>Ecossistema Numera</span>
                 </a>
-                <h1 class="shimmer-gray app-title">Estica Férias</h1>
+                <h1 class="wordmark app-title">Estica Férias</h1>
                 <p class="app-subtitle">Maximize seus dias de descanso cruzando feriados com seu saldo de férias.</p>
                 <div class="app-step-bars">
                     <div class="app-step-bar active" id="bar-1"></div>
@@ -99,65 +159,57 @@
             <!-- Multi-step Container -->
             <div id="app-container" class="space-y-10">
                 <!-- Step 1: Configuration -->
-                <div id="step-1" class="glass-card rounded-2xl p-10 space-y-8">
+                <div id="step-1" class="glass-card p-6 sm:p-10 space-y-8">
                     <div class="flex items-center gap-4">
-                        <div
-                            class="w-10 h-10 rounded-full bg-[#00BFA5]/10 flex items-center justify-center text-[#00BFA5] text-xs font-medium tracking-widest">
-                            01</div>
-                        <h3 class="text-xl font-medium">Configuração do Período</h3>
+                        <div class="step-badge num">01</div>
+                        <h3 class="text-xl font-medium text-fg">Configuração do Período</h3>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div class="space-y-3">
-                            <label class="text-[10px] font-medium text-white/50 uppercase tracking-[0.2em]">Início do
-                                Período</label>
-                            <input type="date" id="input-start" class="w-full">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                        <div class="space-y-2.5">
+                            <label for="input-start" class="block label-ui text-fg-3">Início do Período</label>
+                            <input type="date" id="input-start" class="w-full num">
                         </div>
-                        <div class="space-y-3">
-                            <label class="text-[10px] font-medium text-white/50 uppercase tracking-[0.2em]">Fim do
-                                Período</label>
-                            <input type="date" id="input-end" class="w-full">
+                        <div class="space-y-2.5">
+                            <label for="input-end" class="block label-ui text-fg-3">Fim do Período</label>
+                            <input type="date" id="input-end" class="w-full num">
                         </div>
-                        <div class="space-y-3">
-                            <label class="text-[10px] font-medium text-white/50 uppercase tracking-[0.2em]">Estado</label>
+                        <div class="space-y-2.5">
+                            <label for="select-state" class="block label-ui text-fg-3">Estado</label>
                             <select id="select-state" class="w-full">
                                 <option value="">Selecione...</option>
                             </select>
                         </div>
-                        <div class="space-y-3">
-                            <label class="text-[10px] font-medium text-white/50 uppercase tracking-[0.2em]">Cidade</label>
+                        <div class="space-y-2.5">
+                            <label for="select-city" class="block label-ui text-fg-3">Cidade</label>
                             <select id="select-city" class="w-full">
                                 <option value="">Selecione o estado primeiro...</option>
                             </select>
                         </div>
-                        <div class="space-y-4 md:col-span-2">
+                        <div class="space-y-3 md:col-span-2">
                             <div class="flex justify-between items-center">
-                                <label class="text-[10px] font-medium text-white/50 uppercase tracking-[0.2em]">Saldo de
-                                    Férias</label>
-                                <span id="days-value" class="text-xl font-medium text-[#00BFA5]">30</span>
+                                <label for="input-days" class="label-ui text-fg-3">Saldo de Férias</label>
+                                <span id="days-value" class="num text-xl font-medium text-fg">30</span>
                             </div>
-                            <div class="flex items-center gap-4">
+                            <div class="range-wrap">
                                 <input id="input-days" type="range" min="5" max="30" value="30" class="w-full">
                             </div>
-                            <p id="clt-warning"
-                                class="text-[10px] text-[#b51212] font-medium hidden mt-4 animate-fade-in text-center bg-[#b51212]/5 py-3 px-4 rounded-xl border border-[#b51212]/10 uppercase tracking-widest">
+                            <p id="clt-warning" class="warning-banner-negative hidden mt-3 animate-fade-in">
                                 Pela CLT você só pode vender no máximo 10 dias!
                             </p>
-                            <p id="partial-sale-warning"
-                                class="text-[10px] text-[#00BFA5] font-medium hidden mt-4 animate-fade-in text-center bg-[#00BFA5]/5 py-3 px-4 rounded-xl border border-[#00BFA5]/10 uppercase tracking-widest leading-relaxed">
+                            <p id="partial-sale-warning" class="warning-banner-positive hidden mt-3 animate-fade-in">
                                 Algumas empresas não permitem a venda parcial, verifique com seu RH antes de planejar!
                             </p>
                         </div>
                     </div>
 
-                    <button id="btn-next-1"
-                        class="w-full glass-btn btn-primary py-5 text-[11px] uppercase tracking-[0.2em]">
+                    <button id="btn-next-1" type="button" class="w-full glass-btn btn-primary label-ui">
                         Iniciar Planejamento
                     </button>
                 </div>
 
                 <!-- Step 2: Manage Holidays (Hidden initially) -->
-                <div id="step-2" class="hidden glass-card rounded-2xl p-10 space-y-8">
+                <div id="step-2" class="hidden glass-card p-6 sm:p-10 space-y-8">
                     <!-- Logic for Step 2 -->
                 </div>
 
@@ -183,10 +235,12 @@
         </div><!-- /.ads-layout-wrapper -->
 
         <footer class="footer-minimalist">
-            <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-                <p class="text-[10px] text-white/60 uppercase tracking-[0.2em]">© 2024 Estica Férias. Todos os
-                    direitos reservados.</p>
-                <nav class="flex gap-8">
+            <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+                    <p class="label-ui text-fg-3">© 2024 Estica Férias. Todos os direitos reservados.</p>
+                    <a href="https://gruponumera.com" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-[11px] text-fg-3 hover:text-fg">gruponumera.com</a>
+                </div>
+                <nav class="flex flex-wrap justify-center gap-6" aria-label="Rodapé">
                     <a href="metodologia.html" class="footer-link">Metodologia</a>
                     <a href="faq.html" class="footer-link">FAQ</a>
                     <a href="privacidade.html" class="footer-link">Privacidade</a>
@@ -196,11 +250,22 @@
         </footer>
     </div>
 
-    <!-- App Logic -->
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu">
+        <button id="close-mobile-menu" type="button" class="mobile-close-btn" aria-label="Fechar menu">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <nav class="flex flex-col items-center gap-2" aria-label="Menu móvel">
+            <a href="index.html" class="mobile-nav-link active" aria-current="page">Calculadora</a>
+            <a href="metodologia.html" class="mobile-nav-link">Metodologia</a>
+            <a href="faq.html" class="mobile-nav-link">FAQ</a>
+            <a href="https://gruponumera.com" target="_blank" rel="noopener noreferrer" class="mobile-nav-link text-fg-3">Ecossistema Numera</a>
+        </nav>
+    </div>
+
+    <!-- App Logic & Shell -->
+    <script src="shell.js"></script>
     <script type="module" src="app.js"></script>
-    <script>
-        lucide.createIcons();
-    </script>
 </body>
 
 </html>

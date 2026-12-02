@@ -4,53 +4,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A0A09" />
+    <script src="theme-init.js"></script>
     <title>Metodologia | Estica Férias</title>
     <meta name="description"
         content="Entenda como funciona o algoritmo do Estica Férias e as regras da CLT para fracionamento de férias e abono pecuniário.">
 
+    <!-- Fonts & Icon -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4059018857698196"
          crossorigin="anonymous"></script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="numera-tokens.css">
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body class="min-h-screen flex flex-col">
-    <!-- Orb Background -->
-    <div class="orb-container"></div>
-
-    <!-- Glass Header -->
-    <header class="glass-header sticky top-0 z-50 flex justify-between items-center">
-        <div class="px-6 py-4">
-            <a href="index.html"
-                class="text-lg font-medium tracking-tight text-white hover:opacity-90 transition-opacity">Estica
-                Férias</a>
-        </div>
-
-        <nav class="hidden md:flex items-center gap-10 px-8">
-            <a href="index.html" class="nav-link">Início</a>
-            <a href="metodologia.html" class="nav-link active">Metodologia</a>
-            <a href="faq.html" class="nav-link">FAQ</a>
-        </nav>
-
-        <div class="px-6 py-4">
-            <button class="md:hidden text-white/60 hover:text-white transition-colors" id="mobile-menu-btn">
-                <i data-lucide="menu" class="w-6 h-6"></i>
-            </button>
-            <a href="index.html"
-                class="hidden md:flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all text-[10px] font-medium text-white/40 hover:text-white uppercase tracking-widest">
-                Criado por Numera <i data-lucide="arrow-right" class="w-3 h-3"></i>
+    <!-- TopBar (.glass-bar) -->
+    <header class="glass-bar numera-topbar">
+        <div class="numera-topbar-inner">
+            <a href="index.html" class="topbar-brand" aria-label="Estica Férias — Início">
+                <svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path d="M 34.52 11.78 Q 34.80 11.50 35.20 11.50 L 52.10 11.50 Q 52.50 11.50 52.50 11.90 L 52.50 28.80 Q 52.50 29.20 52.22 29.48 L 42.08 39.62 Q 41.80 39.90 41.80 39.50 L 41.80 22.60 Q 41.80 22.20 41.40 22.20 L 24.50 22.20 Q 24.10 22.20 24.38 21.92 Z" fill="currentColor" />
+                    <path d="M 29.48 52.22 Q 29.20 52.50 28.80 52.50 L 11.90 52.50 Q 11.50 52.50 11.50 52.10 L 11.50 35.20 Q 11.50 34.80 11.78 34.52 L 21.92 24.38 Q 22.20 24.10 22.20 24.50 L 22.20 41.40 Q 22.20 41.80 22.60 41.80 L 39.50 41.80 Q 39.90 41.80 39.62 42.08 Z" fill="currentColor" />
+                </svg>
+                <span class="wordmark text-[17px]">Estica Férias</span>
             </a>
+
+            <nav class="topbar-nav-group" aria-label="Navegação principal">
+                <a href="index.html" class="nav-link">Calculadora</a>
+                <a href="metodologia.html" class="nav-link active" aria-current="page">Metodologia</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <a href="https://gruponumera.com" target="_blank" rel="noopener noreferrer" class="endorsement-pill">
+                    <svg width="14" height="14" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <path d="M 34.52 11.78 Q 34.80 11.50 35.20 11.50 L 52.10 11.50 Q 52.50 11.50 52.50 11.90 L 52.50 28.80 Q 52.50 29.20 52.22 29.48 L 42.08 39.62 Q 41.80 39.90 41.80 39.50 L 41.80 22.60 Q 41.80 22.20 41.40 22.20 L 24.50 22.20 Q 24.10 22.20 24.38 21.92 Z" fill="currentColor" />
+                        <path d="M 29.48 52.22 Q 29.20 52.50 28.80 52.50 L 11.90 52.50 Q 11.50 52.50 11.50 52.10 L 11.50 35.20 Q 11.50 34.80 11.78 34.52 L 21.92 24.38 Q 22.20 24.10 22.20 24.50 L 22.20 41.40 Q 22.20 41.80 22.60 41.80 L 39.50 41.80 Q 39.90 41.80 39.62 42.08 Z" fill="currentColor" />
+                    </svg>
+                    <span>Ecossistema Numera</span>
+                </a>
+
+                <button type="button" data-theme-toggle class="theme-toggle-btn" aria-label="Alternar tema">
+                    <span data-theme-icon></span>
+                    <span data-theme-label class="hidden sm:inline">Algodão</span>
+                </button>
+
+                <button type="button" id="mobile-menu-btn" class="mobile-menu-trigger" aria-label="Abrir menu" aria-expanded="false">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
         </div>
     </header>
 
-    <main class="flex-1 max-w-4xl mx-auto w-full px-6 py-20 space-y-16">
-        <section class="text-center space-y-6">
-            <h1 class="text-5xl md:text-7xl font-medium leading-[1.1] shimmer-text">
-                Nossa <br>
-                <span class="text-gradient">Metodologia</span>
+    <main class="flex-1 max-w-4xl mx-auto w-full px-6 py-16 space-y-12 animate-fade-in">
+        <section class="text-center space-y-4">
+            <span class="label-ui text-fg-3 block">Algoritmo e Legislação</span>
+            <h1 class="wordmark text-4xl md:text-6xl text-fg">
+                Nossa Metodologia
             </h1>
-            <p class="text-white/40 max-w-xl mx-auto text-lg font-light leading-relaxed">
+            <p class="text-fg-2 max-w-xl mx-auto text-base md:text-lg font-light leading-relaxed">
                 Entenda a lógica por trás do nosso algoritmo e como garantimos que você aproveite cada dia de descanso.
             </p>
         </section>
@@ -67,44 +86,44 @@
             <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
 
-        <article class="glass-card rounded-3xl p-10 md:p-16 space-y-12 text-white/50 leading-relaxed font-light">
-            <section class="space-y-6">
-                <h2 class="text-2xl text-white font-medium">1. O Algoritmo de Otimização</h2>
+        <article class="glass-card p-8 sm:p-10 md:p-14 space-y-10 text-fg-2 leading-relaxed font-light">
+            <section class="space-y-4">
+                <h2 class="text-2xl text-fg font-medium">1. O Algoritmo de Otimização</h2>
                 <p>
                     O núcleo do Estica Férias é um sistema de cruzamento de dados que analisa calendários nacionais,
                     estaduais e municipais em tempo real. Identificamos "pontes" estratégicas onde feriados coincidem
                     com finais de semana ou criam intervalos curtos que podem ser cobertos pelo seu saldo.
                 </p>
                 <p>
-                    O objetivo é maximizar os <strong>Dias de Descanso Efetivo</strong>. Um planejamento inteligente
-                    pode transformar 10 dias de saldo em até 16 dias reais de folga contínua.
+                    O objetivo é maximizar os <strong class="font-medium text-fg">Dias de Descanso Efetivo</strong>. Um planejamento inteligente
+                    pode transformar <span class="num">10</span> dias de saldo em até <span class="num">16</span> dias reais de folga contínua.
                 </p>
             </section>
 
-            <section class="space-y-6">
-                <h2 class="text-2xl text-white font-medium">2. Regras da CLT</h2>
+            <section class="space-y-4">
+                <h2 class="text-2xl text-fg font-medium">2. Regras da CLT</h2>
                 <p>
-                    Após a Reforma Trabalhista de 2017, as férias podem ser divididas em até três períodos, desde que:
+                    Após a Reforma Trabalhista de <span class="num">2017</span>, as férias podem ser divididas em até três períodos, desde que:
                 </p>
-                <ul class="space-y-4">
-                    <li class="flex items-start gap-4">
-                        <div class="w-1.5 h-1.5 rounded-full bg-[#00BFA5] mt-2.5 shrink-0"></div>
-                        <span>Pelo menos um período tenha no mínimo <strong>14 dias</strong> corridos.</span>
+                <ul class="space-y-3.5">
+                    <li class="flex items-start gap-3.5">
+                        <div class="w-1.5 h-1.5 rounded-full dot-positive mt-2.5 shrink-0"></div>
+                        <span>Pelo menos um período tenha no mínimo <strong class="font-medium text-fg"><span class="num">14</span> dias</strong> corridos.</span>
                     </li>
-                    <li class="flex items-start gap-4">
-                        <div class="w-1.5 h-1.5 rounded-full bg-[#00BFA5] mt-2.5 shrink-0"></div>
-                        <span>Os demais períodos não sejam inferiores a <strong>5 dias</strong> cada.</span>
+                    <li class="flex items-start gap-3.5">
+                        <div class="w-1.5 h-1.5 rounded-full dot-positive mt-2.5 shrink-0"></div>
+                        <span>Os demais períodos não sejam inferiores a <strong class="font-medium text-fg"><span class="num">5</span> dias</strong> cada.</span>
                     </li>
-                    <li class="flex items-start gap-4">
-                        <div class="w-1.5 h-1.5 rounded-full bg-[#00BFA5] mt-2.5 shrink-0"></div>
-                        <span>O início não pode ocorrer nos <strong>dois dias</strong> que antecedem feriado ou descanso
+                    <li class="flex items-start gap-3.5">
+                        <div class="w-1.5 h-1.5 rounded-full dot-positive mt-2.5 shrink-0"></div>
+                        <span>O início não pode ocorrer nos <strong class="font-medium text-fg">dois dias</strong> que antecedem feriado ou descanso
                             semanal remunerado.</span>
                     </li>
                 </ul>
             </section>
 
-            <section class="space-y-6">
-                <h2 class="text-2xl text-white font-medium">3. Segurança Jurídica</h2>
+            <section class="space-y-4">
+                <h2 class="text-2xl text-fg font-medium">3. Segurança Jurídica</h2>
                 <p>
                     Nossa ferramenta valida cada opção contra a legislação vigente. Isso previne erros comuns no
                     planejamento que poderiam ser recusados pelo RH da sua empresa, garantindo que sua sugestão esteja
@@ -115,11 +134,14 @@
     </main>
 
     <footer class="footer-minimalist">
-        <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-            <p class="text-[10px] text-white/20 uppercase tracking-[0.2em]">© 2024 Estica Férias. Todos os direitos
-                reservados.</p>
-
-            <nav class="flex gap-8">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+                <p class="label-ui text-fg-3">© 2024 Estica Férias. Todos os direitos reservados.</p>
+                <a href="https://gruponumera.com" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-[11px] text-fg-3 hover:text-fg">gruponumera.com</a>
+            </div>
+            <nav class="flex flex-wrap justify-center gap-6" aria-label="Rodapé">
+                <a href="index.html" class="footer-link">Calculadora</a>
+                <a href="faq.html" class="footer-link">FAQ</a>
                 <a href="privacidade.html" class="footer-link">Privacidade</a>
                 <a href="termos.html" class="footer-link">Termos</a>
             </nav>
@@ -128,30 +150,18 @@
 
     <!-- Mobile Menu Overlay -->
     <div id="mobile-menu">
-        <button id="close-mobile-menu" class="absolute top-8 right-8 text-white/60 hover:text-white transition-colors">
-            <i data-lucide="x" class="w-8 h-8"></i>
+        <button id="close-mobile-menu" type="button" class="mobile-close-btn" aria-label="Fechar menu">
+            <i data-lucide="x" class="w-5 h-5"></i>
         </button>
-        <nav class="flex flex-col items-center">
-            <a href="index.html" class="mobile-nav-link">Início</a>
-            <a href="metodologia.html" class="mobile-nav-link active">Metodologia</a>
+        <nav class="flex flex-col items-center gap-2" aria-label="Menu móvel">
+            <a href="index.html" class="mobile-nav-link">Calculadora</a>
+            <a href="metodologia.html" class="mobile-nav-link active" aria-current="page">Metodologia</a>
             <a href="faq.html" class="mobile-nav-link">FAQ</a>
+            <a href="https://gruponumera.com" target="_blank" rel="noopener noreferrer" class="mobile-nav-link text-fg-3">Ecossistema Numera</a>
         </nav>
     </div>
 
-    <script>
-        lucide.createIcons();
-
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const closeBtn = document.getElementById('close-mobile-menu');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        if (menuBtn && mobileMenu) {
-            menuBtn.onclick = () => mobileMenu.classList.add('open');
-        }
-        if (closeBtn && mobileMenu) {
-            closeBtn.onclick = () => mobileMenu.classList.remove('open');
-        }
-    </script>
+    <script src="shell.js"></script>
 </body>
 
 </html>

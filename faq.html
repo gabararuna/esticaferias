@@ -4,73 +4,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A0A09" />
+    <script src="theme-init.js"></script>
     <title>FAQ | Estica Férias</title>
     <meta name="description"
         content="Tire suas dúvidas sobre férias, CLT e como usar o Estica Férias para otimizar seus dias de descanso.">
 
+    <!-- Fonts & Icon -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4059018857698196"
          crossorigin="anonymous"></script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="numera-tokens.css">
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        .accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .accordion-item.active .accordion-content {
-            max-height: 500px;
-            padding-bottom: 2rem;
-        }
-
-        .accordion-item.active .chevron {
-            transform: rotate(180deg);
-        }
-
-        .chevron {
-            transition: transform 0.3s ease;
-        }
-    </style>
 </head>
 
 <body class="min-h-screen flex flex-col">
-    <!-- Orb Background -->
-    <div class="orb-container"></div>
-
-    <!-- Glass Header -->
-    <header class="glass-header sticky top-0 z-50 flex justify-between items-center">
-        <div class="px-6 py-4">
-            <a href="index.html"
-                class="text-lg font-medium tracking-tight text-white hover:opacity-90 transition-opacity">Estica
-                Férias</a>
-        </div>
-
-        <nav class="hidden md:flex items-center gap-10 px-8">
-            <a href="index.html" class="nav-link">Início</a>
-            <a href="metodologia.html" class="nav-link">Metodologia</a>
-            <a href="faq.html" class="nav-link active">FAQ</a>
-        </nav>
-
-        <div class="px-6 py-4">
-            <button class="md:hidden text-white/60 hover:text-white transition-colors" id="mobile-menu-btn">
-                <i data-lucide="menu" class="w-6 h-6"></i>
-            </button>
-            <a href="index.html"
-                class="hidden md:flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all text-[10px] font-medium text-white/40 hover:text-white uppercase tracking-widest">
-                Criado por Numera <i data-lucide="arrow-right" class="w-3 h-3"></i>
+    <!-- TopBar (.glass-bar) -->
+    <header class="glass-bar numera-topbar">
+        <div class="numera-topbar-inner">
+            <a href="index.html" class="topbar-brand" aria-label="Estica Férias — Início">
+                <svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path d="M 34.52 11.78 Q 34.80 11.50 35.20 11.50 L 52.10 11.50 Q 52.50 11.50 52.50 11.90 L 52.50 28.80 Q 52.50 29.20 52.22 29.48 L 42.08 39.62 Q 41.80 39.90 41.80 39.50 L 41.80 22.60 Q 41.80 22.20 41.40 22.20 L 24.50 22.20 Q 24.10 22.20 24.38 21.92 Z" fill="currentColor" />
+                    <path d="M 29.48 52.22 Q 29.20 52.50 28.80 52.50 L 11.90 52.50 Q 11.50 52.50 11.50 52.10 L 11.50 35.20 Q 11.50 34.80 11.78 34.52 L 21.92 24.38 Q 22.20 24.10 22.20 24.50 L 22.20 41.40 Q 22.20 41.80 22.60 41.80 L 39.50 41.80 Q 39.90 41.80 39.62 42.08 Z" fill="currentColor" />
+                </svg>
+                <span class="wordmark text-[17px]">Estica Férias</span>
             </a>
+
+            <nav class="topbar-nav-group" aria-label="Navegação principal">
+                <a href="index.html" class="nav-link">Calculadora</a>
+                <a href="metodologia.html" class="nav-link">Metodologia</a>
+                <a href="faq.html" class="nav-link active" aria-current="page">FAQ</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <a href="https://gruponumera.com" target="_blank" rel="noopener noreferrer" class="endorsement-pill">
+                    <svg width="14" height="14" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <path d="M 34.52 11.78 Q 34.80 11.50 35.20 11.50 L 52.10 11.50 Q 52.50 11.50 52.50 11.90 L 52.50 28.80 Q 52.50 29.20 52.22 29.48 L 42.08 39.62 Q 41.80 39.90 41.80 39.50 L 41.80 22.60 Q 41.80 22.20 41.40 22.20 L 24.50 22.20 Q 24.10 22.20 24.38 21.92 Z" fill="currentColor" />
+                        <path d="M 29.48 52.22 Q 29.20 52.50 28.80 52.50 L 11.90 52.50 Q 11.50 52.50 11.50 52.10 L 11.50 35.20 Q 11.50 34.80 11.78 34.52 L 21.92 24.38 Q 22.20 24.10 22.20 24.50 L 22.20 41.40 Q 22.20 41.80 22.60 41.80 L 39.50 41.80 Q 39.90 41.80 39.62 42.08 Z" fill="currentColor" />
+                    </svg>
+                    <span>Ecossistema Numera</span>
+                </a>
+
+                <button type="button" data-theme-toggle class="theme-toggle-btn" aria-label="Alternar tema">
+                    <span data-theme-icon></span>
+                    <span data-theme-label class="hidden sm:inline">Algodão</span>
+                </button>
+
+                <button type="button" id="mobile-menu-btn" class="mobile-menu-trigger" aria-label="Abrir menu" aria-expanded="false">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
         </div>
     </header>
 
-    <main class="flex-1 max-w-3xl mx-auto w-full px-6 py-20 space-y-16">
-        <section class="text-center space-y-6">
-            <h1 class="text-5xl md:text-7xl font-medium leading-[1.1] shimmer-text">
-                Perguntas <br>
-                <span class="text-gradient">Frequentes</span>
+    <main class="flex-1 max-w-3xl mx-auto w-full px-6 py-16 space-y-12 animate-fade-in">
+        <section class="text-center space-y-4">
+            <span class="label-ui text-fg-3 block">Central de Ajuda</span>
+            <h1 class="wordmark text-4xl md:text-6xl text-fg">
+                Perguntas Frequentes
             </h1>
-            <p class="text-white/40 max-w-xl mx-auto text-lg font-light leading-relaxed">
+            <p class="text-fg-2 max-w-xl mx-auto text-base md:text-lg font-light leading-relaxed">
                 Tire suas dúvidas sobre o uso da ferramenta e seus direitos legais.
             </p>
         </section>
@@ -89,15 +88,14 @@
 
         <div class="space-y-4">
             <!-- Question 1 -->
-            <div class="accordion-item glass-card rounded-2xl px-8 transition-all overflow-hidden">
-                <button class="w-full py-8 flex justify-between items-center text-left group">
-                    <span
-                        class="text-lg font-medium text-white/80 group-hover:text-[#00BFA5] transition-colors leading-snug">
+            <div class="accordion-item glass-card px-6 sm:px-8 overflow-hidden">
+                <button type="button" class="accordion-trigger">
+                    <span class="accordion-title">
                         Quem decide o período das minhas férias: eu ou a empresa?
                     </span>
-                    <i data-lucide="chevron-down" class="chevron w-5 h-5 text-white/20 group-hover:text-[#00BFA5]"></i>
+                    <i data-lucide="chevron-down" class="chevron w-5 h-5"></i>
                 </button>
-                <div class="accordion-content text-white/40 font-light leading-relaxed">
+                <div class="accordion-content">
                     De acordo com o Artigo 136 da CLT, a época da concessão das férias será a que melhor consulte os
                     interesses do empregador. Ou seja, legalmente, a palavra final é da empresa. O Estica Férias ajuda
                     você a apresentar uma proposta estratégica ao seu gestor.
@@ -105,30 +103,28 @@
             </div>
 
             <!-- Question 2 -->
-            <div class="accordion-item glass-card rounded-2xl px-8 transition-all overflow-hidden">
-                <button class="w-full py-8 flex justify-between items-center text-left group">
-                    <span
-                        class="text-lg font-medium text-white/80 group-hover:text-[#00BFA5] transition-colors leading-snug">
+            <div class="accordion-item glass-card px-6 sm:px-8 overflow-hidden">
+                <button type="button" class="accordion-trigger">
+                    <span class="accordion-title">
                         Posso tirar apenas 5 dias de férias?
                     </span>
-                    <i data-lucide="chevron-down" class="chevron w-5 h-5 text-white/20 group-hover:text-[#00BFA5]"></i>
+                    <i data-lucide="chevron-down" class="chevron w-5 h-5"></i>
                 </button>
-                <div class="accordion-content text-white/40 font-light leading-relaxed">
+                <div class="accordion-content">
                     Sim, é possível fracionar o período total em até 3 partes. A restrição é que um desses períodos deve
                     ter no mínimo 14 dias corridos, e os demais não podem ser inferiores a 5 dias corridos cada.
                 </div>
             </div>
 
             <!-- Question 3 -->
-            <div class="accordion-item glass-card rounded-2xl px-8 transition-all overflow-hidden">
-                <button class="w-full py-8 flex justify-between items-center text-left group">
-                    <span
-                        class="text-lg font-medium text-white/80 group-hover:text-[#00BFA5] transition-colors leading-snug">
+            <div class="accordion-item glass-card px-6 sm:px-8 overflow-hidden">
+                <button type="button" class="accordion-trigger">
+                    <span class="accordion-title">
                         O que acontece se um feriado cair no meio das minhas férias?
                     </span>
-                    <i data-lucide="chevron-down" class="chevron w-5 h-5 text-white/20 group-hover:text-[#00BFA5]"></i>
+                    <i data-lucide="chevron-down" class="chevron w-5 h-5"></i>
                 </button>
-                <div class="accordion-content text-white/40 font-light leading-relaxed">
+                <div class="accordion-content">
                     Feriados que caem dentro do período de férias já iniciado contam normalmente como dias de férias
                     consumidos. É por isso que o Estica Férias busca janelas estratégicas para iniciar as férias logo
                     após os feriados.
@@ -136,15 +132,14 @@
             </div>
 
             <!-- Question 4 -->
-            <div class="accordion-item glass-card rounded-2xl px-8 transition-all overflow-hidden">
-                <button class="w-full py-8 flex justify-between items-center text-left group">
-                    <span
-                        class="text-lg font-medium text-white/80 group-hover:text-[#00BFA5] transition-colors leading-snug">
+            <div class="accordion-item glass-card px-6 sm:px-8 overflow-hidden">
+                <button type="button" class="accordion-trigger">
+                    <span class="accordion-title">
                         Como a calculadora otimiza os meus dias?
                     </span>
-                    <i data-lucide="chevron-down" class="chevron w-5 h-5 text-white/20 group-hover:text-[#00BFA5]"></i>
+                    <i data-lucide="chevron-down" class="chevron w-5 h-5"></i>
                 </button>
-                <div class="accordion-content text-white/40 font-light leading-relaxed">
+                <div class="accordion-content">
                     Nossa calculadora cruza o seu saldo com um calendário inteligente de feriados estaduais e
                     municipais, identificando janelas onde o seu período de descanso pode ser emendado com feriados e
                     finais de semana.
@@ -154,11 +149,14 @@
     </main>
 
     <footer class="footer-minimalist">
-        <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-            <p class="text-[10px] text-white/20 uppercase tracking-[0.2em]">© 2024 Estica Férias. Todos os direitos
-                reservados.</p>
-
-            <nav class="flex gap-8">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+                <p class="label-ui text-fg-3">© 2024 Estica Férias. Todos os direitos reservados.</p>
+                <a href="https://gruponumera.com" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-[11px] text-fg-3 hover:text-fg">gruponumera.com</a>
+            </div>
+            <nav class="flex flex-wrap justify-center gap-6" aria-label="Rodapé">
+                <a href="index.html" class="footer-link">Calculadora</a>
+                <a href="metodologia.html" class="footer-link">Metodologia</a>
                 <a href="privacidade.html" class="footer-link">Privacidade</a>
                 <a href="termos.html" class="footer-link">Termos</a>
             </nav>
@@ -167,31 +165,19 @@
 
     <!-- Mobile Menu Overlay -->
     <div id="mobile-menu">
-        <button id="close-mobile-menu" class="absolute top-8 right-8 text-white/60 hover:text-white transition-colors">
-            <i data-lucide="x" class="w-8 h-8"></i>
+        <button id="close-mobile-menu" type="button" class="mobile-close-btn" aria-label="Fechar menu">
+            <i data-lucide="x" class="w-5 h-5"></i>
         </button>
-        <nav class="flex flex-col items-center">
-            <a href="index.html" class="mobile-nav-link">Início</a>
+        <nav class="flex flex-col items-center gap-2" aria-label="Menu móvel">
+            <a href="index.html" class="mobile-nav-link">Calculadora</a>
             <a href="metodologia.html" class="mobile-nav-link">Metodologia</a>
-            <a href="faq.html" class="mobile-nav-link active">FAQ</a>
+            <a href="faq.html" class="mobile-nav-link active" aria-current="page">FAQ</a>
+            <a href="https://gruponumera.com" target="_blank" rel="noopener noreferrer" class="mobile-nav-link text-fg-3">Ecossistema Numera</a>
         </nav>
     </div>
 
+    <script src="shell.js"></script>
     <script>
-        lucide.createIcons();
-
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const closeBtn = document.getElementById('close-mobile-menu');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        if (menuBtn && mobileMenu) {
-            menuBtn.onclick = () => mobileMenu.classList.add('open');
-        }
-        if (closeBtn && mobileMenu) {
-            closeBtn.onclick = () => mobileMenu.classList.remove('open');
-        }
-
-        // Accordion Logic
         document.querySelectorAll('.accordion-item button').forEach(button => {
             button.addEventListener('click', () => {
                 const item = button.parentElement;

@@ -9,21 +9,20 @@ function updateStepHeader(step) {
     });
 }
 
+function replayStepAnimation(el) {
+    if (!el) return;
+    el.classList.remove('step-enter');
+    void el.offsetWidth;
+    el.classList.add('step-enter');
+}
+
 // --- Welcome Screen ---
 (function setupWelcome() {
     const screen = document.getElementById('welcome-screen');
-    const cta    = document.getElementById('welcome-cta');
-    const orb    = document.getElementById('welcome-orb');
+    const cta = document.getElementById('welcome-cta');
     const appBody = document.getElementById('app-body');
 
     if (!screen || !cta || !appBody) return;
-
-    // Mouse → orb tracking (only while welcome is visible)
-    document.addEventListener('mousemove', (e) => {
-        if (screen.classList.contains('fade-out')) return;
-        orb.style.left = `${(e.clientX / window.innerWidth) * 100}%`;
-        orb.style.top  = `${(e.clientY / window.innerHeight) * 100}%`;
-    });
 
     cta.addEventListener('click', () => {
         screen.classList.add('fade-out');
@@ -32,10 +31,11 @@ function updateStepHeader(step) {
             appBody.classList.remove('app-body-hidden');
             appBody.classList.add('app-body-visible');
             updateStepHeader(1);
-            document.querySelectorAll('#app-body .adsbygoogle').forEach(function() {
+            replayStepAnimation(document.getElementById('step-1'));
+            document.querySelectorAll('#app-body .adsbygoogle').forEach(function () {
                 (window.adsbygoogle = window.adsbygoogle || []).push({});
             });
-        }, 450);
+        }, 420);
     });
 })();
 
@@ -163,7 +163,7 @@ async function tryGeolocation() {
                 'Acre': 'AC', 'Alagoas': 'AL', 'Amapá': 'AP', 'Amazonas': 'AM',
                 'Bahia': 'BA', 'Ceará': 'CE', 'Distrito Federal': 'DF', 'Espírito Santo': 'ES',
                 'Goiás': 'GO', 'Maranhão': 'MA', 'Mato Grosso': 'MT', 'Mato Grosso do Sul': 'MS',
-                'Minas Gerais': 'MG', 'Paraíba': 'PA', 'Paraíba': 'PB', 'Paraná': 'PR',
+                'Minas Gerais': 'MG', 'Pará': 'PA', 'Paraíba': 'PB', 'Paraná': 'PR',
                 'Pernambuco': 'PE', 'Piauí': 'PI', 'Rio de Janeiro': 'RJ', 'Rio Grande do Norte': 'RN',
                 'Rio Grande do Sul': 'RS', 'Rondônia': 'RO', 'Roraima': 'RR', 'Santa Catarina': 'SC',
                 'São Paulo': 'SP', 'Sergipe': 'SE', 'Tocantins': 'TO'
@@ -213,18 +213,6 @@ function setupEventListeners() {
         }
     };
 
-    // Mobile Menu Toggle
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const closeBtn = document.getElementById('close-mobile-menu');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    if (menuBtn && mobileMenu) {
-        menuBtn.onclick = () => mobileMenu.classList.add('open');
-    }
-    if (closeBtn && mobileMenu) {
-        closeBtn.onclick = () => mobileMenu.classList.remove('open');
-    }
-
     document.getElementById('btn-next-1').onclick = () => goToStep2();
 }
 
@@ -261,39 +249,40 @@ function renderStep2() {
     const container = document.getElementById('step-2');
     container.classList.remove('hidden');
     document.getElementById('step-1').classList.add('hidden');
+    replayStepAnimation(container);
 
     container.innerHTML = `
-        <div class="flex items-center justify-between mb-8">
+        <div class="flex items-center justify-between gap-4 mb-6">
             <div class="flex items-center gap-4">
-                <div class="w-10 h-10 rounded-full bg-[#00BFA5]/10 flex items-center justify-center text-[#00BFA5] text-sm font-medium">02</div>
-                <h3 class="text-xl">Gerenciar Feriados</h3>
+                <div class="step-badge num">02</div>
+                <h3 class="text-xl font-medium text-fg">Gerenciar Feriados</h3>
             </div>
-            <button id="btn-back-2" class="text-[11px] uppercase tracking-widest text-white/60 hover:text-white flex items-center gap-2 transition-colors">
-                <i data-lucide="arrow-left" class="w-3 h-3"></i> Voltar
+            <button id="btn-back-2" type="button" class="btn-ghost">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
             </button>
         </div>
 
-        <p class="text-sm text-white/60 mb-8 font-light">Desmarque os feriados que você deseja desconsiderar no cálculo.</p>
+        <p class="text-sm text-fg-2 mb-8 font-light">Desmarque os feriados que você deseja desconsiderar no cálculo.</p>
 
-        <div class="space-y-4 mb-10">
+        <div class="space-y-3 mb-10">
             ${state.holidays.length > 0 ? state.holidays.map((h, i) => `
-                <div class="flex items-center justify-between p-5 bg-white/[0.02] border border-white/5 rounded-xl hover:border-[#00BFA5]/20 transition-colors">
+                <div class="surface-row flex items-center justify-between p-4 sm:p-5">
                     <div class="flex flex-col gap-1.5">
                         <div class="flex items-center gap-2 flex-wrap">
-                            <span class="text-sm font-medium text-white">${h.name}</span>
-                            ${h.facultativo ? `<span class="px-2 py-0.5 bg-amber-400/10 text-amber-300 text-[9px] font-semibold rounded-full border border-amber-400/20 uppercase tracking-wider">Ponto Facultativo</span>` : ''}
+                            <span class="text-sm font-medium text-fg">${h.name}</span>
+                            ${h.facultativo ? `<span class="badge-warning">Ponto Facultativo</span>` : ''}
                         </div>
-                        <span class="text-[10px] text-white/50 uppercase tracking-wider">${h.date.toLocaleDateString('pt-BR')} • ${h.type}</span>
+                        <span class="label-ui num text-fg-3">${h.date.toLocaleDateString('pt-BR')} • ${h.type}</span>
                     </div>
                     <label class="premium-toggle ml-4 shrink-0">
                         <input type="checkbox" value="${i}" checked class="hol-toggle">
                         <span class="toggle-slider"></span>
                     </label>
                 </div>
-            `).join('') : '<p class="text-center py-10 text-white/50 text-sm italic font-light">Nenhum feriado encontrado neste período.</p>'}
+            `).join('') : '<p class="text-center py-10 text-fg-3 text-sm italic font-light">Nenhum feriado encontrado neste período.</p>'}
         </div>
 
-        <button id="btn-next-2" class="w-full glass-btn btn-primary py-4 text-sm uppercase tracking-widest">
+        <button id="btn-next-2" type="button" class="w-full glass-btn btn-primary label-ui">
             Avançar
         </button>
     `;
@@ -303,7 +292,9 @@ function renderStep2() {
         toggleHero(true);
         updateStepHeader(1);
         document.getElementById('step-2').classList.add('hidden');
-        document.getElementById('step-1').classList.remove('hidden');
+        const step1 = document.getElementById('step-1');
+        step1.classList.remove('hidden');
+        replayStepAnimation(step1);
     };
 
     document.getElementById('btn-next-2').onclick = () => {
@@ -318,7 +309,7 @@ function renderStep2() {
         goToStep3();
     };
 
-    lucide.createIcons();
+    if (window.lucide) window.lucide.createIcons();
 }
 
 function goToStep3() {
@@ -333,6 +324,7 @@ function renderStep3() {
     const container = document.getElementById('step-3');
     container.classList.remove('hidden');
     document.getElementById('step-2').classList.add('hidden');
+    replayStepAnimation(container);
 
     const rests = logic.getRestDays(state.config.start, state.config.end);
     const lengths = logic.getCltLengths(state.saldo, state.selectedOps);
@@ -377,48 +369,47 @@ function renderStep3() {
     const usedDays = state.config.total - state.saldo;
     const totalFolga = state.selectedOps.reduce((acc, op) => acc + op.total, 0);
     const abonoDays = 30 - state.config.total;
-    const requestedDays = state.selectedOps.reduce((acc, op) => acc + op.length, 0);
 
     const isDone = state.saldo < 0.1;
 
     let metricsHtml = '';
     if (isDone) {
         metricsHtml = `
-            <div class="p-6 bg-white/[0.02] border border-[#00BFA5]/20 rounded-2xl space-y-6 shadow-2xl animate-fade-in">
-                <h4 class="text-[10px] font-medium text-[#00BFA5] uppercase tracking-[0.2em] text-center">Planejamento Finalizado</h4>
+            <div class="p-6 metrics-panel-done space-y-6 animate-fade-in">
+                <h4 class="label-ui text-positive text-center">Planejamento Finalizado</h4>
                 <div class="grid grid-cols-3 gap-4 py-2">
                      <div class="text-center">
-                         <span class="block text-[10px] uppercase text-white/50 mb-1">Solicitado</span>
-                         <span class="text-2xl font-light text-white">${usedDays} <span class="text-[10px] font-light text-white/50">dias</span></span>
+                         <span class="block label-ui text-fg-3 mb-1">Solicitado</span>
+                         <span class="num text-2xl font-light text-fg">${usedDays} <span class="text-xs font-light text-fg-3">dias</span></span>
                      </div>
                      <div class="text-center">
-                         <span class="block text-[10px] uppercase text-white/50 mb-1">Folga Real</span>
-                         <span class="text-2xl font-medium text-[#00BFA5]">${totalFolga} <span class="text-[10px] font-light text-[#00BFA5]/50">dias</span></span>
+                         <span class="block label-ui text-fg-3 mb-1">Folga Real</span>
+                         <span class="num text-2xl font-medium text-positive">${totalFolga} <span class="text-xs font-light text-positive">dias</span></span>
                      </div>
                      <div class="text-center">
-                         <span class="block text-[10px] uppercase text-white/50 mb-1">Abono</span>
-                         <span class="text-2xl font-light text-white">${abonoDays} <span class="text-[10px] font-light text-white/50">dias</span></span>
+                         <span class="block label-ui text-fg-3 mb-1">Abono</span>
+                         <span class="num text-2xl font-light text-fg">${abonoDays} <span class="text-xs font-light text-fg-3">dias</span></span>
                      </div>
                 </div>
-                <div class="pt-4 border-t border-white/5 text-center">
-                    <p class="text-[10px] text-white/50 leading-relaxed font-light italic">
-                         Você receberá o Terço Constitucional sobre 30 dias + pagamento dos ${abonoDays} dias de abono.
+                <div class="pt-4 border-t numera-divider text-center">
+                    <p class="text-xs text-fg-2 leading-relaxed font-light italic">
+                         Você receberá o Terço Constitucional sobre <span class="num">30</span> dias + pagamento dos <span class="num">${abonoDays}</span> dias de abono.
                     </p>
                 </div>
             </div>
         `;
     } else {
         metricsHtml = `
-            <div class="p-6 bg-white/[0.02] border border-white/5 rounded-2xl space-y-6">
-                <h4 class="text-[10px] font-medium text-white/50 uppercase tracking-[0.2em] text-center">Planejamento Atual</h4>
+            <div class="p-6 surface-panel space-y-6">
+                <h4 class="label-ui text-fg-3 text-center">Planejamento Atual</h4>
                 <div class="grid grid-cols-2 gap-8 py-2">
                      <div class="text-center">
-                         <span class="block text-[10px] uppercase text-white/50 mb-1">Total Solicitado</span>
-                         <span class="text-3xl font-light text-white">${usedDays} <span class="text-sm font-light text-white/50">dias</span></span>
+                         <span class="block label-ui text-fg-3 mb-1">Total Solicitado</span>
+                         <span class="num text-3xl font-light text-fg">${usedDays} <span class="text-sm font-light text-fg-3">dias</span></span>
                      </div>
                      <div class="text-center">
-                         <span class="block text-[10px] uppercase text-white/50 mb-1">Descanso Efetivo</span>
-                         <span class="text-3xl font-light text-[#00BFA5]">${totalFolga} <span class="text-sm font-light text-[#00BFA5]/50">dias</span></span>
+                         <span class="block label-ui text-fg-3 mb-1">Descanso Efetivo</span>
+                         <span class="num text-3xl font-light text-positive">${totalFolga} <span class="text-sm font-light text-positive">dias</span></span>
                      </div>
                 </div>
             </div>
@@ -426,15 +417,15 @@ function renderStep3() {
     }
 
     container.innerHTML = `
-        <div class="glass-card rounded-3xl p-10 space-y-8 ${isDone ? 'conclude-card' : ''}">
-            <div class="flex justify-between items-center">
+        <div class="glass-card p-6 sm:p-10 space-y-8 ${isDone ? 'conclude-card' : ''}">
+            <div class="flex flex-wrap justify-between items-center gap-4">
                 <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 rounded-full bg-[#00BFA5]/10 flex items-center justify-center text-[#00BFA5] text-sm font-medium">03</div>
-                    <h3 class="text-xl">${isDone ? 'Resultado Final' : 'Definir Períodos'}</h3>
+                    <div class="step-badge num">03</div>
+                    <h3 class="text-xl font-medium text-fg">${isDone ? 'Resultado Final' : 'Definir Períodos'}</h3>
                 </div>
                 <div class="text-right">
-                    <span class="block text-[10px] uppercase tracking-[0.2em] text-white/50 font-medium mb-1">Saldo Remanescente</span>
-                    <span class="text-xl font-medium text-white">${state.saldo} / ${state.config.total} dias</span>
+                    <span class="block label-ui text-fg-3 mb-1">Saldo Remanescente</span>
+                    <span class="num text-xl font-medium text-fg">${state.saldo} / ${state.config.total} dias</span>
                 </div>
             </div>
 
@@ -443,24 +434,24 @@ function renderStep3() {
             ${state.selectedOps.length > 0 ? `
                 <div class="space-y-4">
                     <div class="flex items-center justify-between">
-                         <span class="text-[10px] font-medium text-white/50 uppercase tracking-[0.2em]">Roteiro Selecionado</span>
+                         <span class="label-ui text-fg-3">Roteiro Selecionado</span>
                     </div>
                     ${state.selectedOps.map((op, i) => `
-                        <div class="op-card group border-l-2 border-[#00BFA5]/50 bg-white/[0.01]">
+                        <div class="op-card op-card-selected">
                             <div>
-                                <p class="text-sm font-medium text-white">${op.length} dias de férias</p>
+                                <p class="num text-sm font-medium text-fg">${op.length} dias de férias</p>
                                 <div class="flex flex-col gap-1 mt-2">
-                                    <p class="text-[11px] text-white/50 flex items-center gap-2">
-                                        <i data-lucide="building-2" class="w-3 h-3"></i> 
+                                    <p class="num text-xs text-fg-2 flex items-center gap-2">
+                                        <i data-lucide="building-2" class="w-3.5 h-3.5 text-fg-3"></i>
                                         RH: ${op.start.toLocaleDateString('pt-BR')} — ${op.end.toLocaleDateString('pt-BR')}
                                     </p>
-                                    <p class="text-[11px] text-white/50 flex items-center gap-2">
-                                        <i data-lucide="calendar-heart" class="w-3 h-3"></i> 
+                                    <p class="num text-xs text-fg-2 flex items-center gap-2">
+                                        <i data-lucide="calendar-heart" class="w-3.5 h-3.5 text-positive"></i>
                                         Folga real: ${op.actualStart.toLocaleDateString('pt-BR')} — ${op.actualEnd.toLocaleDateString('pt-BR')}
                                     </p>
                                 </div>
                             </div>
-                            <button class="remove-op p-2 text-white/25 hover:text-red-400 transition-colors" data-idx="${i}">
+                            <button type="button" class="remove-op" data-idx="${i}" aria-label="Remover período">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
                         </div>
@@ -474,33 +465,33 @@ function renderStep3() {
                 const hasMore = remaining > 0;
                 return `
                 <div class="space-y-6">
-                    <h4 class="text-[10px] font-medium text-white/50 uppercase tracking-[0.2em] text-center">Melhores Sugestões</h4>
-                    <div id="options-grid" class="grid grid-cols-1 gap-4">
+                    <h4 class="label-ui text-fg-3 text-center">Melhores Sugestões</h4>
+                    <div id="options-grid" class="grid grid-cols-1 gap-3.5">
                         ${visibleOps.map((op, i) => `
-                            <button class="select-op text-left op-card glass-card-interactive group relative overflow-hidden" data-idx="${i}">
-                                <div class="z-10">
-                                    <div class="flex items-center gap-3 mb-2">
-                                        <span class="text-sm font-medium text-white">Tire ${op.length} dias e folgue ${op.total}!</span>
-                                        <span class="px-2 py-0.5 bg-[#00BFA5]/10 text-[#00BFA5] text-[10px] font-medium rounded-full">+${op.gain} extra</span>
+                            <button type="button" class="select-op text-left op-card op-card-interactive stagger-item" style="--stagger-i: ${i}" data-idx="${i}">
+                                <div>
+                                    <div class="flex items-center gap-3 flex-wrap mb-2">
+                                        <span class="num text-sm font-medium text-fg">Tire ${op.length} dias e folgue ${op.total}!</span>
+                                        <span class="badge-positive num">+${op.gain} extra</span>
                                     </div>
                                     <div class="flex flex-col gap-1">
-                                        <p class="text-[11px] text-white/50 flex items-center gap-2">
-                                            <i data-lucide="building-2" class="w-3 h-3"></i>
+                                        <p class="num text-xs text-fg-2 flex items-center gap-2">
+                                            <i data-lucide="building-2" class="w-3.5 h-3.5 text-fg-3"></i>
                                             Sugestão RH: ${op.start.toLocaleDateString('pt-BR')} — ${op.end.toLocaleDateString('pt-BR')}
                                         </p>
-                                        <p class="text-[11px] text-white/50 flex items-center gap-2">
-                                            <i data-lucide="calendar-heart" class="w-3 h-3"></i>
+                                        <p class="num text-xs text-fg-2 flex items-center gap-2">
+                                            <i data-lucide="calendar-heart" class="w-3.5 h-3.5 text-positive"></i>
                                             Período de folga: ${op.actualStart.toLocaleDateString('pt-BR')} — ${op.actualEnd.toLocaleDateString('pt-BR')}
                                         </p>
                                     </div>
                                 </div>
-                                <i data-lucide="plus-circle" class="w-5 h-5 text-white/25 group-hover:text-[#00BFA5] transition-all"></i>
+                                <i data-lucide="plus-circle" class="w-5 h-5 op-card-icon"></i>
                             </button>
                         `).join('')}
                     </div>
                     ${hasMore ? `
-                        <button id="btn-show-more" class="glass-btn w-full py-3 text-[11px] uppercase tracking-widest flex items-center justify-center gap-2">
-                            <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                        <button id="btn-show-more" type="button" class="glass-btn w-full label-ui">
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
                             Mostrar mais ${Math.min(10, remaining)} opções
                         </button>
                     ` : ''}
@@ -508,8 +499,8 @@ function renderStep3() {
                 `;
             })() : ''}
 
-            <div class="pt-10 border-t border-white/5 flex gap-4">
-                <button id="btn-restart" class="flex-1 glass-btn py-3 uppercase tracking-widest text-[11px]">
+            <div class="pt-8 border-t numera-divider flex gap-4">
+                <button id="btn-restart" type="button" class="flex-1 glass-btn label-ui">
                     Resetar e Recalcular
                 </button>
             </div>
@@ -553,10 +544,12 @@ function renderStep3() {
         state.selectedOps = [];
         state.saldo = 30;
         document.getElementById('step-3').classList.add('hidden');
-        document.getElementById('step-1').classList.remove('hidden');
+        const step1 = document.getElementById('step-1');
+        step1.classList.remove('hidden');
+        replayStepAnimation(step1);
     };
 
-    lucide.createIcons();
+    if (window.lucide) window.lucide.createIcons();
 }
 
 init();
