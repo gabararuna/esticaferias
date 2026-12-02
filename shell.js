@@ -1,8 +1,8 @@
 (function () {
   var SUN_SVG =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>';
+    '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>';
   var MOON_SVG =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>';
+    '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>';
 
   function getTheme() {
     return document.documentElement.classList.contains('light') ? 'light' : 'dark';
@@ -40,6 +40,65 @@
       if (labelEl) labelEl.textContent = nextLabel;
     });
   }
+
+  function isSlotFilled(ins) {
+    if (!ins) return false;
+    var status = ins.getAttribute('data-ad-status');
+    if (status === 'unfilled') return false;
+    if (status !== 'filled') return false;
+    var frame = ins.querySelector('iframe');
+    if (!frame) return false;
+    var rect = frame.getBoundingClientRect();
+    return rect.height > 10 && rect.width > 10;
+  }
+
+  function syncSlotState(slot, ins) {
+    if (!slot || !ins) return;
+    var status = ins.getAttribute('data-ad-status');
+    if (status === 'unfilled') {
+      slot.setAttribute('data-ad-ready', 'false');
+      slot.style.display = 'none';
+      return;
+    }
+    slot.setAttribute('data-ad-ready', isSlotFilled(ins) ? 'true' : 'false');
+  }
+
+  function initAds(scope) {
+    var root = scope || document;
+    var slots = root.querySelectorAll('.ad-slot');
+    slots.forEach(function (slot) {
+      var ins = slot.querySelector('ins.adsbygoogle');
+      if (!ins) return;
+      if (slot.closest('.app-body-hidden')) return;
+      if (window.getComputedStyle(slot).display === 'none') return;
+
+      syncSlotState(slot, ins);
+
+      if (ins.dataset.adObserved !== '1' && typeof MutationObserver !== 'undefined') {
+        ins.dataset.adObserved = '1';
+        var observer = new MutationObserver(function () {
+          syncSlotState(slot, ins);
+        });
+        observer.observe(ins, {
+          attributes: true,
+          attributeFilter: ['data-ad-status', 'style'],
+          childList: true,
+          subtree: true,
+        });
+      }
+
+      if (ins.dataset.adPushed !== '1') {
+        ins.dataset.adPushed = '1';
+        try {
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+        } catch (_) {
+          slot.setAttribute('data-ad-ready', 'false');
+        }
+      }
+    });
+  }
+
+  window.numeraInitAds = initAds;
 
   function initShell() {
     syncToggleButtons(getTheme());
@@ -85,6 +144,8 @@
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       window.lucide.createIcons();
     }
+
+    initAds(document);
   }
 
   if (document.readyState === 'loading') {

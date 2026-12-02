@@ -32,9 +32,9 @@ function replayStepAnimation(el) {
             appBody.classList.add('app-body-visible');
             updateStepHeader(1);
             replayStepAnimation(document.getElementById('step-1'));
-            document.querySelectorAll('#app-body .adsbygoogle').forEach(function () {
-                (window.adsbygoogle = window.adsbygoogle || []).push({});
-            });
+            if (typeof window.numeraInitAds === 'function') {
+                window.numeraInitAds(appBody);
+            }
         }, 420);
     });
 })();
