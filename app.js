@@ -1,21 +1,24 @@
 import * as logic from './logic.js';
 
-const STEP_LABELS = ['Período', 'Feriados', 'Sugestões'];
+const TOTAL_STEPS = 4;
+const STEP_LABELS = ['Saldo', 'Local e Datas', 'Feriados', 'Roteiro'];
 
-// --- Step Header ---
+// --- Step Indicator (Mega clone) ---
 function updateStepHeader(step) {
-    [1, 2, 3].forEach(i => {
-        const bar = document.getElementById(`bar-${i}`);
-        if (bar) bar.classList.toggle('active', i <= step);
-
+    for (let i = 1; i <= TOTAL_STEPS; i++) {
         ['desktop', 'mobile'].forEach(scope => {
-            const topBarSeg = document.getElementById(`topbar-step-${scope}-${i}`);
-            if (!topBarSeg) return;
-            topBarSeg.classList.remove('is-done', 'is-active');
-            if (i < step) topBarSeg.classList.add('is-done');
-            else if (i === step) topBarSeg.classList.add('is-active');
+            const dot = document.getElementById(`topbar-dot-${scope}-${i}`);
+            const line = document.getElementById(`topbar-line-${scope}-${i}`);
+            if (dot) {
+                dot.classList.remove('is-done', 'is-active');
+                if (i < step) dot.classList.add('is-done');
+                else if (i === step) dot.classList.add('is-active');
+            }
+            if (line) {
+                line.classList.toggle('is-done', i < step);
+            }
         });
-    });
+    }
 
     const labelText = step > 0 ? STEP_LABELS[step - 1] || '' : '';
     const desktopWrap = document.getElementById('topbar-steps-desktop');
@@ -27,13 +30,50 @@ function updateStepHeader(step) {
     if (mobileLabel) mobileLabel.textContent = labelText;
     if (desktopWrap) desktopWrap.classList.toggle('is-visible', step > 0);
     if (mobileWrap) mobileWrap.classList.toggle('is-visible', step > 0);
+
+    const appMain = document.getElementById('app-main');
+    if (appMain) {
+        appMain.classList.toggle('is-medium', step === 2 || step === 3);
+        appMain.classList.toggle('is-wide', step === 4);
+    }
 }
 
 function replayStepAnimation(el, dir = 1) {
     if (!el) return;
-    el.classList.remove('step-enter', 'step-enter-forward', 'step-enter-backward', 'app-rise', 'app-rise-delay');
+    el.classList.remove('step-enter', 'step-enter-forward', 'step-enter-backward');
     void el.offsetWidth;
     el.classList.add(dir < 0 ? 'step-enter-backward' : 'step-enter-forward');
+}
+
+function showStep(stepNumber, dir = 1) {
+    state.step = stepNumber;
+    for (let i = 1; i <= TOTAL_STEPS; i++) {
+        const el = document.getElementById(`step-${i}`);
+        if (el) el.classList.toggle('hidden', i !== stepNumber);
+    }
+    const target = document.getElementById(`step-${stepNumber}`);
+    replayStepAnimation(target, dir);
+    updateStepHeader(stepNumber);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function returnToWelcome() {
+    const screen = document.getElementById('welcome-screen');
+    const appBody = document.getElementById('app-body');
+    const brandBtn = document.getElementById('topbar-brand-btn');
+    if (!screen || !appBody) return;
+
+    appBody.classList.add('app-body-hidden');
+    appBody.classList.remove('app-body-visible');
+    screen.classList.remove('fade-out');
+    screen.style.display = '';
+    screen.classList.remove('slide-in');
+    void screen.offsetWidth;
+    screen.classList.add('slide-in');
+    if (brandBtn) brandBtn.disabled = true;
+    state.step = 0;
+    updateStepHeader(0);
+    window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 // --- Welcome Screen ---
@@ -42,8 +82,6 @@ function replayStepAnimation(el, dir = 1) {
     const cta = document.getElementById('welcome-cta');
     const appBody = document.getElementById('app-body');
     const brandBtn = document.getElementById('topbar-brand-btn');
-    const appHeader = document.getElementById('app-header');
-    const step1 = document.getElementById('step-1');
 
     if (!screen || !cta || !appBody) return;
 
@@ -55,17 +93,7 @@ function replayStepAnimation(el, dir = 1) {
             appBody.classList.remove('app-body-hidden');
             appBody.classList.add('app-body-visible');
             if (brandBtn) brandBtn.disabled = false;
-            updateStepHeader(1);
-            if (appHeader) {
-                appHeader.classList.remove('app-rise');
-                void appHeader.offsetWidth;
-                appHeader.classList.add('app-rise');
-            }
-            if (step1) {
-                step1.classList.remove('step-enter', 'step-enter-forward', 'step-enter-backward', 'app-rise-delay');
-                void step1.offsetWidth;
-                step1.classList.add('app-rise-delay');
-            }
+            showStep(1, 1);
             if (typeof window.numeraInitAds === 'function') {
                 window.numeraInitAds(appBody);
             }
@@ -75,16 +103,7 @@ function replayStepAnimation(el, dir = 1) {
     if (brandBtn) {
         brandBtn.addEventListener('click', () => {
             if (brandBtn.disabled) return;
-            appBody.classList.add('app-body-hidden');
-            appBody.classList.remove('app-body-visible');
-            screen.classList.remove('fade-out');
-            screen.style.display = '';
-            screen.classList.remove('slide-in');
-            void screen.offsetWidth;
-            screen.classList.add('slide-in');
-            brandBtn.disabled = true;
-            updateStepHeader(0);
-            window.scrollTo({ top: 0, behavior: 'auto' });
+            returnToWelcome();
         });
     }
 })();
@@ -102,7 +121,7 @@ const CAPITALS = {
 
 // --- Global State ---
 const state = {
-    step: 1,
+    step: 0,
     config: {
         start: null,
         end: null,
@@ -144,9 +163,8 @@ async function init() {
         setYmd(endInput, nextYear);
 
         setTimeout(tryGeolocation, 1000);
-
     } catch (err) {
-        console.error("Initialization failed:", err);
+        console.error('Initialization failed:', err);
     }
 }
 
@@ -163,9 +181,6 @@ function setYmd(input, date) {
     }
     input.value = logic.toYmd(date);
 }
-
-// Hero section was removed — welcome screen handles the landing presentation.
-function toggleHero() {}
 
 function populateStates() {
     const selector = document.getElementById('select-state');
@@ -192,7 +207,7 @@ function populateCities(uf, defaultCity = null) {
         const opt = document.createElement('option');
         opt.value = city;
         opt.textContent = city;
-        if (city.toLowerCase() === targetCity.toLowerCase()) opt.selected = true;
+        if (targetCity && city.toLowerCase() === targetCity.toLowerCase()) opt.selected = true;
         selector.appendChild(opt);
     });
 }
@@ -200,7 +215,7 @@ function populateCities(uf, defaultCity = null) {
 async function tryGeolocation() {
     if (!navigator.geolocation) return;
 
-    navigator.geolocation.getCurrentPosition(async (pos) => {
+    navigator.geolocation.getCurrentPosition(async pos => {
         const { latitude, longitude } = pos.coords;
         try {
             const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&zoom=10`);
@@ -224,33 +239,26 @@ async function tryGeolocation() {
                 document.getElementById('select-state').value = uf;
                 populateCities(uf, cityFound);
             }
-        } catch (e) { console.warn("Geolocation reverse mapping failed", e); }
+        } catch (e) {
+            console.warn('Geolocation reverse mapping failed', e);
+        }
     });
 }
 
-function setupEventListeners() {
-    const startInput = document.getElementById('input-start');
-    const endInput = document.getElementById('input-end');
-    const daysRange = document.getElementById('input-days');
+function syncDaysUI(val) {
     const daysLabel = document.getElementById('days-value');
+    const daysRange = document.getElementById('input-days');
     const cltWarning = document.getElementById('clt-warning');
     const partialWarning = document.getElementById('partial-sale-warning');
 
-    startInput.onchange = () => {
-        const date = parseYmd(startInput.value);
-        if (date) {
-            const newEnd = new Date(date);
-            newEnd.setFullYear(newEnd.getFullYear() + 1);
-            setYmd(endInput, newEnd);
-        }
-    };
+    if (daysRange) daysRange.value = String(val);
+    if (daysLabel) daysLabel.textContent = String(val);
 
-    document.getElementById('select-state').onchange = (e) => populateCities(e.target.value);
+    document.querySelectorAll('[data-days-preset]').forEach(btn => {
+        btn.classList.toggle('is-active', Number(btn.dataset.daysPreset) === val);
+    });
 
-    daysRange.oninput = (e) => {
-        const val = parseInt(e.target.value);
-        daysLabel.textContent = val;
-
+    if (cltWarning && partialWarning) {
         if (val < 20) {
             cltWarning.classList.remove('hidden');
             partialWarning.classList.add('hidden');
@@ -261,120 +269,184 @@ function setupEventListeners() {
             cltWarning.classList.add('hidden');
             partialWarning.classList.add('hidden');
         }
-    };
-
-    document.getElementById('btn-next-1').onclick = () => goToStep2();
+    }
 }
 
-// --- Step Transitions ---
+function setupEventListeners() {
+    const startInput = document.getElementById('input-start');
+    const endInput = document.getElementById('input-end');
+    const daysRange = document.getElementById('input-days');
 
-async function goToStep2() {
+    daysRange.oninput = e => {
+        syncDaysUI(parseInt(e.target.value, 10));
+    };
+
+    document.querySelectorAll('[data-days-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            syncDaysUI(Number(btn.dataset.daysPreset));
+        });
+    });
+
+    document.getElementById('btn-back-1').onclick = () => returnToWelcome();
+    document.getElementById('btn-next-1').onclick = () => showStep(2, 1);
+
+    startInput.onchange = () => {
+        const date = parseYmd(startInput.value);
+        if (date) {
+            const newEnd = new Date(date);
+            newEnd.setFullYear(newEnd.getFullYear() + 1);
+            setYmd(endInput, newEnd);
+        }
+        document.querySelectorAll('[data-period-preset]').forEach(b => b.classList.remove('is-active'));
+    };
+
+    endInput.onchange = () => {
+        document.querySelectorAll('[data-period-preset]').forEach(b => b.classList.remove('is-active'));
+    };
+
+    document.querySelectorAll('[data-period-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const mode = btn.dataset.periodPreset;
+            const now = new Date();
+            let sDate;
+            let eDate;
+            if (mode === '12m') {
+                sDate = new Date(now);
+                eDate = new Date(now);
+                eDate.setFullYear(eDate.getFullYear() + 1);
+            } else if (mode === 'this-year') {
+                sDate = new Date(now.getFullYear(), 0, 1);
+                eDate = new Date(now.getFullYear(), 11, 31);
+            } else {
+                sDate = new Date(now.getFullYear() + 1, 0, 1);
+                eDate = new Date(now.getFullYear() + 1, 11, 31);
+            }
+            setYmd(startInput, sDate);
+            setYmd(endInput, eDate);
+            document.querySelectorAll('[data-period-preset]').forEach(b => b.classList.toggle('is-active', b === btn));
+        });
+    });
+
+    document.getElementById('select-state').onchange = e => populateCities(e.target.value);
+
+    document.getElementById('btn-back-2').onclick = () => showStep(1, -1);
+    document.getElementById('btn-next-2').onclick = () => goToStep3();
+}
+
+// --- Step 3: Gerenciar Feriados ---
+async function goToStep3() {
     const startInput = parseYmd(document.getElementById('input-start').value);
     const endInput = parseYmd(document.getElementById('input-end').value);
     const uf = document.getElementById('select-state').value;
     const city = document.getElementById('select-city').value;
-    const total = parseInt(document.getElementById('input-days').value);
+    const total = parseInt(document.getElementById('input-days').value, 10);
 
     if (!startInput || !endInput || !uf || !city) {
-        alert("Preencha todos os campos!");
+        alert('Preencha todos os campos antes de continuar.');
         return;
     }
 
     state.config = { start: startInput, end: endInput, uf, city, total };
     state.saldo = total;
+    state.selectedOps = [];
 
     const hols = await logic.getCompleteHolidays(
         startInput, endInput, uf, city, state.data.municipalHolidays
     );
     state.holidays = hols.sort((a, b) => a.date - b.date);
 
-    state.step = 2;
-    toggleHero(false);
-    updateStepHeader(2);
-    renderStep2();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderStep3();
+    showStep(3, 1);
 }
 
-function renderStep2() {
-    const container = document.getElementById('step-2');
-    container.classList.remove('hidden');
-    document.getElementById('step-1').classList.add('hidden');
-    replayStepAnimation(container);
+function renderStep3() {
+    const container = document.getElementById('step-3');
+    const totalHols = state.holidays.length;
 
     container.innerHTML = `
-        <div class="flex items-center justify-between gap-4 mb-6">
-            <div class="flex items-center gap-4">
-                <div class="step-badge num">02</div>
-                <h3 class="text-xl font-medium text-fg">Gerenciar Feriados</h3>
+        <p class="label-ui wizard-eyebrow">Passo 3 de 4</p>
+        <h2 class="wizard-heading">Quais <span class="font-semibold">feriados</span> entram na conta?</h2>
+        <p class="wizard-lead">Desmarque as datas em que você trabalha normalmente em ${state.config.city} (${state.config.uf}).</p>
+
+        ${totalHols > 0 ? `
+            <div class="glass-1 rounded-field px-4 py-3 mb-4 flex items-center justify-between gap-3">
+                <span class="text-xs text-fg-2 font-medium">Feriados considerados</span>
+                <span id="holidays-active-count" class="text-sm font-semibold text-positive num">${totalHols} de ${totalHols}</span>
             </div>
-            <button id="btn-back-2" type="button" class="btn-ghost">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
-            </button>
-        </div>
+        ` : ''}
 
-        <p class="text-sm text-fg-2 mb-8 font-light">Desmarque os feriados que você deseja desconsiderar no cálculo.</p>
-
-        <div class="space-y-3 mb-10">
-            ${state.holidays.length > 0 ? state.holidays.map((h, i) => `
-                <div class="surface-row flex items-center justify-between p-4 sm:p-5">
-                    <div class="flex flex-col gap-1.5">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="text-sm font-medium text-fg">${h.name}</span>
-                            ${h.facultativo ? `<span class="badge-warning">Ponto Facultativo</span>` : ''}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[460px] overflow-y-auto pr-1">
+            ${totalHols > 0 ? state.holidays.map((h, i) => `
+                <div class="surface-row flex items-center justify-between gap-3 px-4 py-3 stagger-item" style="--stagger-i: ${i}">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="holiday-date-pill num">${h.date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-sm font-medium text-fg truncate">${h.name}</span>
+                                ${h.facultativo ? `<span class="badge-warning">Ponto facultativo</span>` : ''}
+                            </div>
+                            <p class="text-xs text-fg-3 font-light mt-0.5 num">${h.date.getFullYear()} · ${h.type}</p>
                         </div>
-                        <span class="label-ui num text-fg-3">${h.date.toLocaleDateString('pt-BR')} • ${h.type}</span>
                     </div>
-                    <label class="premium-toggle ml-4 shrink-0">
-                        <input type="checkbox" value="${i}" checked class="hol-toggle">
+                    <label class="premium-toggle shrink-0">
+                        <input type="checkbox" value="${i}" checked class="hol-toggle" aria-label="Considerar ${h.name}">
                         <span class="toggle-slider"></span>
                     </label>
                 </div>
-            `).join('') : '<p class="text-center py-10 text-fg-3 text-sm italic font-light">Nenhum feriado encontrado neste período.</p>'}
+            `).join('') : `
+                <div class="md:col-span-2 surface-panel p-8 text-center">
+                    <p class="text-fg-3 text-sm font-light">Nenhum feriado encontrado nesse intervalo.</p>
+                </div>
+            `}
         </div>
 
-        <button id="btn-next-2" type="button" class="w-full glass-btn btn-primary label-ui">
-            Avançar
-        </button>
+        <div class="step-actions">
+            <button id="btn-back-3" type="button" class="btn-back">
+                <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Voltar</span>
+            </button>
+            <button id="btn-next-3" type="button" class="btn-primary-pill">
+                <span>Ver sugestões</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+        </div>
     `;
 
-    document.getElementById('btn-back-2').onclick = () => {
-        state.step = 1;
-        toggleHero(true);
-        updateStepHeader(1);
-        document.getElementById('step-2').classList.add('hidden');
-        const step1 = document.getElementById('step-1');
-        step1.classList.remove('hidden');
-        replayStepAnimation(step1, -1);
-    };
+    const countEl = document.getElementById('holidays-active-count');
+    container.querySelectorAll('.hol-toggle').forEach(cb => {
+        cb.addEventListener('change', () => {
+            if (!countEl) return;
+            const checkedCount = container.querySelectorAll('.hol-toggle:checked').length;
+            countEl.textContent = `${checkedCount} de ${totalHols}`;
+        });
+    });
 
-    document.getElementById('btn-next-2').onclick = () => {
-        const toggles = document.querySelectorAll('.hol-toggle');
-        const activeIdx = Array.from(toggles).filter(t => t.checked).map(t => parseInt(t.value));
+    document.getElementById('btn-back-3').onclick = () => showStep(2, -1);
+
+    document.getElementById('btn-next-3').onclick = () => {
+        const toggles = container.querySelectorAll('.hol-toggle');
+        const activeIdx = Array.from(toggles).filter(t => t.checked).map(t => parseInt(t.value, 10));
         state.activeHolidays = activeIdx.reduce((acc, idx) => {
             const h = state.holidays[idx];
             acc[h.date.toISOString().split('T')[0]] = h.name;
             return acc;
         }, {});
 
-        goToStep3();
+        goToStep4();
     };
 
     if (window.lucide) window.lucide.createIcons();
 }
 
-function goToStep3() {
-    state.step = 3;
+// --- Step 4: Roteiro e Sugestões ---
+function goToStep4() {
     state.optionsVisible = 10;
-    updateStepHeader(3);
-    renderStep3();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderStep4();
+    showStep(4, 1);
 }
 
-function renderStep3() {
-    const container = document.getElementById('step-3');
-    container.classList.remove('hidden');
-    document.getElementById('step-2').classList.add('hidden');
-    replayStepAnimation(container);
+function renderStep4() {
+    const container = document.getElementById('step-4');
 
     const rests = logic.getRestDays(state.config.start, state.config.end);
     const lengths = logic.getCltLengths(state.saldo, state.selectedOps);
@@ -418,164 +490,219 @@ function renderStep3() {
 
     const usedDays = state.config.total - state.saldo;
     const totalFolga = state.selectedOps.reduce((acc, op) => acc + op.total, 0);
+    const totalGanhoExtra = Math.max(0, totalFolga - usedDays);
     const abonoDays = 30 - state.config.total;
-
     const isDone = state.saldo < 0.1;
 
-    let metricsHtml = '';
-    if (isDone) {
-        metricsHtml = `
-            <div class="p-6 metrics-panel-done space-y-6 animate-fade-in">
-                <h4 class="label-ui text-positive text-center">Planejamento Finalizado</h4>
-                <div class="grid grid-cols-3 gap-4 py-2">
-                     <div class="text-center">
-                         <span class="block label-ui text-fg-3 mb-1">Solicitado</span>
-                         <span class="num text-2xl font-light text-fg">${usedDays} <span class="text-xs font-light text-fg-3">dias</span></span>
-                     </div>
-                     <div class="text-center">
-                         <span class="block label-ui text-fg-3 mb-1">Folga Real</span>
-                         <span class="num text-2xl font-medium text-positive">${totalFolga} <span class="text-xs font-light text-positive">dias</span></span>
-                     </div>
-                     <div class="text-center">
-                         <span class="block label-ui text-fg-3 mb-1">Abono</span>
-                         <span class="num text-2xl font-light text-fg">${abonoDays} <span class="text-xs font-light text-fg-3">dias</span></span>
-                     </div>
+    const visibleOps = options.slice(0, state.optionsVisible);
+    const remaining = options.length - state.optionsVisible;
+    const hasMore = remaining > 0;
+
+    const mainBodyHtml = isDone ? `
+        <div class="p-6 mb-6 metrics-panel-done conclude-card">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-5 py-1">
+                <div>
+                    <span class="block label-ui text-fg-3 mb-1">Dias pedidos</span>
+                    <span class="num text-2xl sm:text-3xl font-light text-fg">${usedDays} <span class="text-xs text-fg-3">dias</span></span>
                 </div>
-                <div class="pt-4 border-t numera-divider text-center">
-                    <p class="text-xs text-fg-2 leading-relaxed font-light italic">
-                         Você receberá o Terço Constitucional sobre <span class="num">30</span> dias + pagamento dos <span class="num">${abonoDays}</span> dias de abono.
-                    </p>
+                <div>
+                    <span class="block label-ui text-fg-3 mb-1">Folga total</span>
+                    <span class="num text-2xl sm:text-3xl font-medium text-positive">${totalFolga} <span class="text-xs text-positive">dias</span></span>
+                </div>
+                <div>
+                    <span class="block label-ui text-fg-3 mb-1">Dias ganhos</span>
+                    <span class="num text-2xl sm:text-3xl font-medium text-positive">+${totalGanhoExtra} <span class="text-xs text-positive">dias</span></span>
+                </div>
+                <div>
+                    <span class="block label-ui text-fg-3 mb-1">Abono</span>
+                    <span class="num text-2xl sm:text-3xl font-light text-fg">${abonoDays} <span class="text-xs text-fg-3">dias</span></span>
                 </div>
             </div>
-        `;
-    } else {
-        metricsHtml = `
-            <div class="p-6 surface-panel space-y-6">
-                <h4 class="label-ui text-fg-3 text-center">Planejamento Atual</h4>
-                <div class="grid grid-cols-2 gap-8 py-2">
-                     <div class="text-center">
-                         <span class="block label-ui text-fg-3 mb-1">Total Solicitado</span>
-                         <span class="num text-3xl font-light text-fg">${usedDays} <span class="text-sm font-light text-fg-3">dias</span></span>
-                     </div>
-                     <div class="text-center">
-                         <span class="block label-ui text-fg-3 mb-1">Descanso Efetivo</span>
-                         <span class="num text-3xl font-light text-positive">${totalFolga} <span class="text-sm font-light text-positive">dias</span></span>
-                     </div>
-                </div>
+            <div class="mt-4 pt-4 border-t numera-divider">
+                <p class="text-xs text-fg-2 leading-relaxed font-light">
+                    Você recebe o terço constitucional sobre <span class="num text-fg font-medium">30 dias</span>${abonoDays > 0 ? ` mais o pagamento de <span class="num text-fg font-medium">${abonoDays} dias</span> vendidos` : ''}.
+                </p>
             </div>
-        `;
-    }
+        </div>
 
-    container.innerHTML = `
-        <div class="glass-card p-6 sm:p-10 space-y-8 ${isDone ? 'conclude-card' : ''}">
-            <div class="flex flex-wrap justify-between items-center gap-4">
-                <div class="flex items-center gap-4">
-                    <div class="step-badge num">03</div>
-                    <h3 class="text-xl font-medium text-fg">${isDone ? 'Resultado Final' : 'Definir Períodos'}</h3>
-                </div>
-                <div class="text-right">
-                    <span class="block label-ui text-fg-3 mb-1">Saldo Remanescente</span>
-                    <span class="num text-xl font-medium text-fg">${state.saldo} / ${state.config.total} dias</span>
-                </div>
-            </div>
-
-            ${metricsHtml}
-
-            ${state.selectedOps.length > 0 ? `
-                <div class="space-y-4">
-                    <div class="flex items-center justify-between">
-                         <span class="label-ui text-fg-3">Roteiro Selecionado</span>
-                    </div>
-                    ${state.selectedOps.map((op, i) => `
-                        <div class="op-card op-card-selected">
-                            <div>
-                                <p class="num text-sm font-medium text-fg">${op.length} dias de férias</p>
-                                <div class="flex flex-col gap-1 mt-2">
-                                    <p class="num text-xs text-fg-2 flex items-center gap-2">
-                                        <i data-lucide="building-2" class="w-3.5 h-3.5 text-fg-3"></i>
-                                        RH: ${op.start.toLocaleDateString('pt-BR')} — ${op.end.toLocaleDateString('pt-BR')}
-                                    </p>
-                                    <p class="num text-xs text-fg-2 flex items-center gap-2">
-                                        <i data-lucide="calendar-heart" class="w-3.5 h-3.5 text-positive"></i>
-                                        Folga real: ${op.actualStart.toLocaleDateString('pt-BR')} — ${op.actualEnd.toLocaleDateString('pt-BR')}
-                                    </p>
+        <div class="mb-6">
+            <p class="label-ui text-fg-3 mb-3">Roteiro selecionado · ${state.selectedOps.length} ${state.selectedOps.length === 1 ? 'período' : 'períodos'}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${state.selectedOps.map((op, i) => `
+                    <div class="final-period-card stagger-item" style="--stagger-i: ${i}">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="label-ui text-fg-3 num">Período ${i + 1}</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="badge-positive num">+${op.gain} extras</span>
+                                    <button type="button" class="remove-op" data-idx="${i}" aria-label="Remover período ${i + 1}" style="min-width:34px;min-height:34px;">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
                                 </div>
                             </div>
-                            <button type="button" class="remove-op" data-idx="${i}" aria-label="Remover período">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
+                            <p class="num text-lg font-medium text-fg">
+                                ${op.length} dias pedidos → ${op.total} dias livres
+                            </p>
                         </div>
-                    `).join('')}
-                </div>
-            ` : ''}
 
-            ${!isDone ? (() => {
-                const visibleOps = options.slice(0, state.optionsVisible);
-                const remaining = options.length - state.optionsVisible;
-                const hasMore = remaining > 0;
-                return `
-                <div class="space-y-6">
-                    <h4 class="label-ui text-fg-3 text-center">Melhores Sugestões</h4>
-                    <div id="options-grid" class="grid grid-cols-1 gap-3.5">
-                        ${visibleOps.map((op, i) => `
-                            <button type="button" class="select-op text-left op-card op-card-interactive stagger-item" style="--stagger-i: ${i}" data-idx="${i}">
-                                <div>
-                                    <div class="flex items-center gap-3 flex-wrap mb-2">
-                                        <span class="num text-sm font-medium text-fg">Tire ${op.length} dias e folgue ${op.total}!</span>
-                                        <span class="badge-positive num">+${op.gain} extra</span>
-                                    </div>
+                        <div class="final-period-dates">
+                            <p class="num text-xs text-fg-2 flex items-center gap-2">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 text-fg-3 shrink-0" aria-hidden="true"></i>
+                                <span>Pedido RH: ${op.start.toLocaleDateString('pt-BR')} a ${op.end.toLocaleDateString('pt-BR')}</span>
+                            </p>
+                            <p class="num text-xs text-fg-2 flex items-center gap-2">
+                                <i data-lucide="calendar-heart" class="w-3.5 h-3.5 text-positive shrink-0" aria-hidden="true"></i>
+                                <span>Folga real: ${op.actualStart.toLocaleDateString('pt-BR')} a ${op.actualEnd.toLocaleDateString('pt-BR')}</span>
+                            </p>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    ` : `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+                <div class="p-5 surface-card">
+                    <div class="grid grid-cols-3 gap-4 py-1">
+                        <div>
+                            <span class="block label-ui text-fg-3 mb-1">Pedidos</span>
+                            <span class="num text-2xl sm:text-3xl font-light text-fg">${usedDays} <span class="text-xs text-fg-3">dias</span></span>
+                        </div>
+                        <div>
+                            <span class="block label-ui text-fg-3 mb-1">Folga real</span>
+                            <span class="num text-2xl sm:text-3xl font-medium text-positive">${totalFolga} <span class="text-xs text-positive">dias</span></span>
+                        </div>
+                        <div>
+                            <span class="block label-ui text-fg-3 mb-1">Saldo livre</span>
+                            <span class="num text-2xl sm:text-3xl font-light text-fg">${state.saldo} <span class="text-xs text-fg-3">dias</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                ${state.selectedOps.length > 0 ? `
+                    <div class="space-y-2.5">
+                        <p class="label-ui text-fg-3">Períodos selecionados</p>
+                        ${state.selectedOps.map((op, i) => `
+                            <div class="op-card op-card-selected">
+                                <div class="min-w-0">
+                                    <p class="num text-sm font-medium text-fg mb-1.5">
+                                        ${op.length} dias pedidos · ${op.total} dias de folga
+                                    </p>
                                     <div class="flex flex-col gap-1">
-                                        <p class="num text-xs text-fg-2 flex items-center gap-2">
-                                            <i data-lucide="building-2" class="w-3.5 h-3.5 text-fg-3"></i>
-                                            Sugestão RH: ${op.start.toLocaleDateString('pt-BR')} — ${op.end.toLocaleDateString('pt-BR')}
+                                        <p class="num text-xs text-fg-2 flex items-center gap-1.5">
+                                            <i data-lucide="building-2" class="w-3.5 h-3.5 text-fg-3" aria-hidden="true"></i>
+                                            RH: ${op.start.toLocaleDateString('pt-BR')} a ${op.end.toLocaleDateString('pt-BR')}
                                         </p>
-                                        <p class="num text-xs text-fg-2 flex items-center gap-2">
-                                            <i data-lucide="calendar-heart" class="w-3.5 h-3.5 text-positive"></i>
-                                            Período de folga: ${op.actualStart.toLocaleDateString('pt-BR')} — ${op.actualEnd.toLocaleDateString('pt-BR')}
+                                        <p class="num text-xs text-fg-2 flex items-center gap-1.5">
+                                            <i data-lucide="calendar-heart" class="w-3.5 h-3.5 text-positive" aria-hidden="true"></i>
+                                            Folga: ${op.actualStart.toLocaleDateString('pt-BR')} a ${op.actualEnd.toLocaleDateString('pt-BR')}
                                         </p>
                                     </div>
                                 </div>
-                                <i data-lucide="plus-circle" class="w-5 h-5 op-card-icon"></i>
-                            </button>
+                                <button type="button" class="remove-op" data-idx="${i}" aria-label="Remover período">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
                         `).join('')}
                     </div>
-                    ${hasMore ? `
-                        <button id="btn-show-more" type="button" class="glass-btn w-full label-ui">
-                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
-                            Mostrar mais ${Math.min(10, remaining)} opções
-                        </button>
-                    ` : ''}
-                </div>
-                `;
-            })() : ''}
-
-            <div class="pt-8 border-t numera-divider flex gap-4">
-                <button id="btn-restart" type="button" class="flex-1 glass-btn label-ui">
-                    Resetar e Recalcular
-                </button>
+                ` : ''}
             </div>
+
+            <div class="lg:col-span-7">
+                <div class="space-y-3">
+                    <p class="label-ui text-fg-3">Melhores combinações</p>
+                    ${visibleOps.length > 0 ? `
+                        <div id="options-grid" class="grid grid-cols-1 gap-2.5">
+                            ${visibleOps.map((op, i) => `
+                                <button type="button" class="select-op text-left op-card op-card-interactive stagger-item" style="--stagger-i: ${i}" data-idx="${i}">
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-2.5 flex-wrap mb-1.5">
+                                            <span class="num text-sm font-medium text-fg">${op.length} dias de férias → ${op.total} dias de folga</span>
+                                            <span class="badge-positive num">+${op.gain} extras</span>
+                                        </div>
+                                        <div class="flex flex-col sm:flex-row sm:gap-5 gap-1">
+                                            <p class="num text-xs text-fg-2 flex items-center gap-1.5">
+                                                <i data-lucide="building-2" class="w-3.5 h-3.5 text-fg-3" aria-hidden="true"></i>
+                                                Pedido RH: ${op.start.toLocaleDateString('pt-BR')} a ${op.end.toLocaleDateString('pt-BR')}
+                                            </p>
+                                            <p class="num text-xs text-fg-2 flex items-center gap-1.5">
+                                                <i data-lucide="calendar-heart" class="w-3.5 h-3.5 text-positive" aria-hidden="true"></i>
+                                                Descanso real: ${op.actualStart.toLocaleDateString('pt-BR')} a ${op.actualEnd.toLocaleDateString('pt-BR')}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <i data-lucide="plus-circle" class="w-5 h-5 op-card-icon" aria-hidden="true"></i>
+                                </button>
+                            `).join('')}
+                        </div>
+                        ${hasMore ? `
+                            <button id="btn-show-more" type="button" class="btn-secondary-pill">
+                                <i data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i>
+                                <span>Mostrar mais ${Math.min(10, remaining)} opções</span>
+                            </button>
+                        ` : ''}
+                    ` : `
+                        <div class="surface-panel p-6 text-center">
+                            <p class="text-sm text-fg-2 font-light">Nenhuma combinação válida cabe no intervalo restante. Remova um período ou ajuste as datas.</p>
+                        </div>
+                    `}
+                </div>
+            </div>
+        </div>
+    `;
+
+    container.innerHTML = `
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+                <p class="label-ui wizard-eyebrow">Passo 4 de 4</p>
+                <h2 class="wizard-heading" style="margin-bottom:0.35rem;">
+                    ${isDone ? 'Roteiro <span class="font-semibold">finalizado</span>' : 'Monte seu <span class="font-semibold">roteiro</span>'}
+                </h2>
+                <p class="text-sm font-light text-fg-2">
+                    ${isDone
+                        ? 'Todos os seus dias foram distribuídos com o maior ganho de descanso.'
+                        : 'Clique em uma opção abaixo para adicionar ao seu roteiro.'}
+                </p>
+            </div>
+            <div class="surface-panel px-4 py-2.5 text-right shrink-0">
+                <span class="block label-ui text-fg-3">Saldo restante</span>
+                <span class="num text-lg font-medium text-fg">${state.saldo} / ${state.config.total} dias</span>
+            </div>
+        </div>
+
+        ${mainBodyHtml}
+
+        <div class="step-actions">
+            <button id="btn-back-4" type="button" class="btn-back">
+                <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Feriados</span>
+            </button>
+            <button id="btn-restart" type="button" class="btn-primary-pill">
+                <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Nova simulação</span>
+            </button>
         </div>
     `;
 
     container.querySelectorAll('.select-op').forEach(btn => {
         btn.onclick = () => {
-            const idx = parseInt(btn.dataset.idx);
+            const idx = parseInt(btn.dataset.idx, 10);
             const op = options[idx];
             state.selectedOps.push(op);
             state.selectedOps.sort((a, b) => a.start - b.start);
             state.saldo -= op.length;
             state.optionsVisible = 10;
-            renderStep3();
+            renderStep4();
         };
     });
 
     container.querySelectorAll('.remove-op').forEach(btn => {
         btn.onclick = () => {
-            const idx = parseInt(btn.dataset.idx);
+            const idx = parseInt(btn.dataset.idx, 10);
             const op = state.selectedOps.splice(idx, 1)[0];
             state.saldo += op.length;
             state.optionsVisible = 10;
-            renderStep3();
+            renderStep4();
         };
     });
 
@@ -583,20 +710,17 @@ function renderStep3() {
     if (showMoreBtn) {
         showMoreBtn.onclick = () => {
             state.optionsVisible += 10;
-            renderStep3();
+            renderStep4();
         };
     }
 
+    document.getElementById('btn-back-4').onclick = () => showStep(3, -1);
+
     document.getElementById('btn-restart').onclick = () => {
-        state.step = 1;
-        toggleHero(true);
-        updateStepHeader(1);
         state.selectedOps = [];
         state.saldo = 30;
-        document.getElementById('step-3').classList.add('hidden');
-        const step1 = document.getElementById('step-1');
-        step1.classList.remove('hidden');
-        replayStepAnimation(step1, -1);
+        syncDaysUI(30);
+        showStep(1, -1);
     };
 
     if (window.lucide) window.lucide.createIcons();

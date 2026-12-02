@@ -6,13 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0A0A09" />
     <script src="theme-init.js"></script>
-    <title>Estica Férias | Maximize suas férias!</title>
+    <title>Estica Férias | Simulador de Férias</title>
     <meta name="description"
-        content="Planeje suas férias de forma inteligente. Cruzamos seu saldo de dias com feriados nacionais, estaduais e municipais para você folgar o máximo possível.">
+        content="Cruze seu saldo de férias com feriados nacionais, estaduais e municipais para descansar mais dias.">
 
     <!-- SEO & Social Meta Tags -->
     <meta property="og:title" content="Estica Férias">
-    <meta property="og:description" content="Maximize seus dias de descanso cruzando feriados com seu saldo de férias.">
+    <meta property="og:description" content="Cruze seus dias de férias com feriados nacionais, estaduais e municipais para aproveitar melhor o descanso.">
     <meta property="og:type" content="website">
 
     <!-- Fonts & Icon -->
@@ -31,11 +31,11 @@
 </head>
 
 <body class="min-h-screen flex flex-col">
-    <!-- TopBar (.glass-bar) -->
+    <!-- TopBar (.glass-bar) — Mega Alignment -->
     <header class="glass-bar numera-topbar">
         <div class="numera-topbar-inner">
             <div class="topbar-left">
-                <button type="button" id="topbar-brand-btn" disabled class="topbar-brand" aria-label="Estica Férias — Início">
+                <button type="button" id="topbar-brand-btn" disabled class="topbar-brand" aria-label="Estica Férias, início">
                     <svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
                         <path d="M 34.52 11.78 Q 34.80 11.50 35.20 11.50 L 52.10 11.50 Q 52.50 11.50 52.50 11.90 L 52.50 28.80 Q 52.50 29.20 52.22 29.48 L 42.08 39.62 Q 41.80 39.90 41.80 39.50 L 41.80 22.60 Q 41.80 22.20 41.40 22.20 L 24.50 22.20 Q 24.10 22.20 24.38 21.92 Z" fill="currentColor" />
                         <path d="M 29.48 52.22 Q 29.20 52.50 28.80 52.50 L 11.90 52.50 Q 11.50 52.50 11.50 52.10 L 11.50 35.20 Q 11.50 34.80 11.78 34.52 L 21.92 24.38 Q 22.20 24.10 22.20 24.50 L 22.20 41.40 Q 22.20 41.80 22.60 41.80 L 39.50 41.80 Q 39.90 41.80 39.62 42.08 Z" fill="currentColor" />
@@ -47,10 +47,22 @@
             </div>
 
             <div id="topbar-steps-desktop" class="topbar-steps-desktop">
-                <div class="topbar-step-bars" aria-hidden="true">
-                    <span id="topbar-step-desktop-1" class="topbar-step-bar"></span>
-                    <span id="topbar-step-desktop-2" class="topbar-step-bar"></span>
-                    <span id="topbar-step-desktop-3" class="topbar-step-bar"></span>
+                <div class="topbar-step-indicator" aria-hidden="true">
+                    <span class="topbar-step-item">
+                        <span id="topbar-dot-desktop-1" class="topbar-step-dot"></span>
+                        <span id="topbar-line-desktop-1" class="topbar-step-line"></span>
+                    </span>
+                    <span class="topbar-step-item">
+                        <span id="topbar-dot-desktop-2" class="topbar-step-dot"></span>
+                        <span id="topbar-line-desktop-2" class="topbar-step-line"></span>
+                    </span>
+                    <span class="topbar-step-item">
+                        <span id="topbar-dot-desktop-3" class="topbar-step-dot"></span>
+                        <span id="topbar-line-desktop-3" class="topbar-step-line"></span>
+                    </span>
+                    <span class="topbar-step-item">
+                        <span id="topbar-dot-desktop-4" class="topbar-step-dot"></span>
+                    </span>
                 </div>
                 <span id="topbar-step-label-desktop" class="label-ui text-fg-3"></span>
             </div>
@@ -62,10 +74,22 @@
         </div>
 
         <div id="topbar-steps-mobile" class="topbar-steps-mobile">
-            <div class="topbar-step-bars" aria-hidden="true">
-                <span id="topbar-step-mobile-1" class="topbar-step-bar"></span>
-                <span id="topbar-step-mobile-2" class="topbar-step-bar"></span>
-                <span id="topbar-step-mobile-3" class="topbar-step-bar"></span>
+            <div class="topbar-step-indicator" aria-hidden="true">
+                <span class="topbar-step-item">
+                    <span id="topbar-dot-mobile-1" class="topbar-step-dot"></span>
+                    <span id="topbar-line-mobile-1" class="topbar-step-line"></span>
+                </span>
+                <span class="topbar-step-item">
+                    <span id="topbar-dot-mobile-2" class="topbar-step-dot"></span>
+                    <span id="topbar-line-mobile-2" class="topbar-step-line"></span>
+                </span>
+                <span class="topbar-step-item">
+                    <span id="topbar-dot-mobile-3" class="topbar-step-dot"></span>
+                    <span id="topbar-line-mobile-3" class="topbar-step-line"></span>
+                </span>
+                <span class="topbar-step-item">
+                    <span id="topbar-dot-mobile-4" class="topbar-step-dot"></span>
+                </span>
             </div>
             <span id="topbar-step-label-mobile" class="label-ui text-fg-3"></span>
         </div>
@@ -75,7 +99,6 @@
     <section id="welcome-screen" class="welcome-screen">
         <div class="welcome-bg-grid" aria-hidden="true"></div>
 
-        <!-- Content -->
         <div class="welcome-content">
             <div class="welcome-origin-mark" aria-hidden="true">
                 <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
@@ -88,11 +111,11 @@
                 </svg>
             </div>
 
-            <p class="label-ui text-fg-3 mb-3">Calculadora de Férias</p>
+            <p class="label-ui text-fg-3 mb-3">Simulador de Férias</p>
 
             <h1 class="wordmark welcome-title">Estica Férias</h1>
             <p class="welcome-subtitle">
-                Maximize seus dias de descanso cruzando feriados com seu saldo de férias.
+                Cruze seus dias de férias com feriados nacionais, estaduais e municipais para aproveitar melhor o descanso.
             </p>
             <button id="welcome-cta" type="button" class="welcome-start-btn">
                 <span>Começar</span>
@@ -105,11 +128,11 @@
         </div>
     </section>
 
-    <!-- ========== APP (hidden until welcome is dismissed) ========== -->
+    <!-- ========== APP WIZARD (hidden until welcome dismissed) ========== -->
     <div id="app-body" class="app-body-hidden">
         <div class="ads-layout-wrapper">
 
-            <!-- Sidebar Esquerdo (desktop ≥ 1280px only) -->
+            <!-- Sidebar Esquerdo (shown only if real creative loads on desktop ≥ 1280px) -->
             <aside class="ad-sidebar ad-slot" data-ad-ready="false">
                 <div class="ad-sidebar-inner ad-card">
                     <span class="ad-label label-ui">Anúncio</span>
@@ -124,10 +147,8 @@
                 </div>
             </aside>
 
-            <main class="flex-1 max-w-4xl mx-auto w-full px-6 pt-10 pb-20">
-            <!-- Persistent header (always visible above steps) -->
-            <header class="app-header" id="app-header">
-                <!-- Mobile horizontal ad (hidden on desktop via CSS) -->
+            <main id="app-main" class="wizard-main">
+                <!-- Mobile horizontal ad (hidden unless creative loads) -->
                 <div class="ad-mobile-top ad-slot" data-ad-ready="false">
                     <div class="ad-card">
                         <span class="ad-label label-ui">Anúncio</span>
@@ -142,81 +163,141 @@
                     </div>
                 </div>
 
-                <span class="label-ui text-fg-3 block mb-3">Calculadora de Férias</span>
-                <h1 class="wordmark app-title">Estica Férias</h1>
-                <p class="app-subtitle">Maximize seus dias de descanso cruzando feriados com seu saldo de férias.</p>
-                <div class="app-step-bars">
-                    <div class="app-step-bar active" id="bar-1"></div>
-                    <div class="app-step-bar" id="bar-2"></div>
-                    <div class="app-step-bar" id="bar-3"></div>
-                </div>
-            </header>
+                <!-- Step 1: Saldo de Férias -->
+                <div id="step-1" class="wizard-step">
+                    <p class="label-ui wizard-eyebrow">Passo 1 de 4</p>
+                    <h2 class="wizard-heading">Quantos dias de <span class="font-semibold">férias</span> você tem?</h2>
+                    <p class="wizard-lead">Escolha o saldo disponível para planejar suas folgas.</p>
 
-            <!-- Multi-step Container -->
-            <div id="app-container" class="space-y-10">
-                <!-- Step 1: Configuration -->
-                <div id="step-1" class="glass-card p-6 sm:p-10 space-y-8">
-                    <div class="flex items-center gap-4">
-                        <div class="step-badge num">01</div>
-                        <h3 class="text-xl font-medium text-fg">Configuração do Período</h3>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-                        <div class="space-y-2.5">
-                            <label for="input-start" class="block label-ui text-fg-3">Início do Período</label>
-                            <input type="date" id="input-start" class="w-full num">
-                        </div>
-                        <div class="space-y-2.5">
-                            <label for="input-end" class="block label-ui text-fg-3">Fim do Período</label>
-                            <input type="date" id="input-end" class="w-full num">
-                        </div>
-                        <div class="space-y-2.5">
-                            <label for="select-state" class="block label-ui text-fg-3">Estado</label>
-                            <select id="select-state" class="w-full">
-                                <option value="">Selecione...</option>
-                            </select>
-                        </div>
-                        <div class="space-y-2.5">
-                            <label for="select-city" class="block label-ui text-fg-3">Cidade</label>
-                            <select id="select-city" class="w-full">
-                                <option value="">Selecione o estado primeiro...</option>
-                            </select>
-                        </div>
-                        <div class="space-y-3 md:col-span-2">
-                            <div class="flex justify-between items-center">
-                                <label for="input-days" class="label-ui text-fg-3">Saldo de Férias</label>
-                                <span id="days-value" class="num text-xl font-medium text-fg">30</span>
+                    <div class="surface-card p-5 mb-4">
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="step-badge-icon" aria-hidden="true">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
                             </div>
-                            <div class="range-wrap">
-                                <input id="input-days" type="range" min="5" max="30" value="30" class="w-full">
+                            <div class="flex-1 min-w-0">
+                                <p class="label-ui text-fg-3">Saldo selecionado</p>
+                                <p class="text-3xl font-light text-fg num mt-0.5">
+                                    <span id="days-value">30</span> <span class="text-sm text-fg-3">dias</span>
+                                </p>
                             </div>
-                            <p id="clt-warning" class="warning-banner-negative hidden mt-3 animate-fade-in">
-                                Pela CLT você só pode vender no máximo 10 dias!
-                            </p>
-                            <p id="partial-sale-warning" class="warning-banner-positive hidden mt-3 animate-fade-in">
-                                Algumas empresas não permitem a venda parcial, verifique com seu RH antes de planejar!
-                            </p>
+                            <span class="w-2 h-2 rounded-full dot-positive shrink-0" aria-hidden="true"></span>
+                        </div>
+                        <div class="range-wrap">
+                            <input id="input-days" type="range" min="5" max="30" value="30" aria-label="Saldo de férias em dias">
                         </div>
                     </div>
 
-                    <button id="btn-next-1" type="button" class="w-full glass-btn btn-primary label-ui">
-                        Iniciar Planejamento
-                    </button>
+                    <div class="preset-row mb-5" role="group" aria-label="Atalhos de saldo de férias">
+                        <button type="button" class="preset-pill num" data-days-preset="15">15 dias</button>
+                        <button type="button" class="preset-pill num" data-days-preset="20">20 dias</button>
+                        <button type="button" class="preset-pill num" data-days-preset="25">25 dias</button>
+                        <button type="button" class="preset-pill num is-active" data-days-preset="30">30 dias</button>
+                    </div>
+
+                    <div class="info-callout mb-4">
+                        <i data-lucide="info" class="w-4 h-4 info-callout-icon" aria-hidden="true"></i>
+                        <p class="text-xs text-fg-2 font-light leading-relaxed">
+                            Na CLT, você pode dividir os 30 dias em até 3 períodos (um com pelo menos 14 dias e os outros com mínimo de 5) ou vender até 10 dias como abono.
+                        </p>
+                    </div>
+
+                    <p id="clt-warning" class="warning-banner-negative hidden mb-4">
+                        Pela CLT, você pode vender no máximo 10 dias de abono (mínimo de 20 dias de descanso).
+                    </p>
+                    <p id="partial-sale-warning" class="warning-banner-positive hidden mb-4">
+                        Nem toda empresa aceita venda parcial menor que 10 dias. Confirme com seu RH antes de enviar o pedido.
+                    </p>
+
+                    <div class="step-actions">
+                        <button id="btn-back-1" type="button" class="btn-back">
+                            <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                            <span>Voltar</span>
+                        </button>
+                        <button id="btn-next-1" type="button" class="btn-primary-pill">
+                            <span>Próximo</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Step 2: Manage Holidays (Hidden initially) -->
-                <div id="step-2" class="hidden glass-card p-6 sm:p-10 space-y-8">
-                    <!-- Logic for Step 2 -->
+                <!-- Step 2: Local e Datas -->
+                <div id="step-2" class="wizard-step hidden">
+                    <p class="label-ui wizard-eyebrow">Passo 2 de 4</p>
+                    <h2 class="wizard-heading">Onde e <span class="font-semibold">quando</span> você quer folgar?</h2>
+                    <p class="wizard-lead">Usamos sua cidade e a janela de datas para carregar os feriados.</p>
+
+                    <div class="surface-card p-5 mb-4">
+                        <div class="field-grid-2">
+                            <div>
+                                <label for="select-state" class="field-label label-ui text-fg-3">Estado</label>
+                                <div class="select-wrap">
+                                    <select id="select-state" class="numera-select">
+                                        <option value="">Selecione...</option>
+                                    </select>
+                                    <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="select-city" class="field-label label-ui text-fg-3">Cidade</label>
+                                <div class="select-wrap">
+                                    <select id="select-city" class="numera-select">
+                                        <option value="">Selecione o estado...</option>
+                                    </select>
+                                    <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="surface-card p-5 mb-4">
+                        <div class="field-grid-2 mb-4">
+                            <div>
+                                <label for="input-start" class="field-label label-ui text-fg-3">Início</label>
+                                <input type="date" id="input-start" class="numera-date num">
+                            </div>
+                            <div>
+                                <label for="input-end" class="field-label label-ui text-fg-3">Fim</label>
+                                <input type="date" id="input-end" class="numera-date num">
+                            </div>
+                        </div>
+                        <div class="preset-row" role="group" aria-label="Atalhos de período">
+                            <button type="button" class="preset-pill is-active" data-period-preset="12m">Próximos 12 meses</button>
+                            <button type="button" class="preset-pill" data-period-preset="this-year">Este ano</button>
+                            <button type="button" class="preset-pill" data-period-preset="next-year">Próximo ano</button>
+                        </div>
+                    </div>
+
+                    <div class="info-callout">
+                        <i data-lucide="info" class="w-4 h-4 info-callout-icon" aria-hidden="true"></i>
+                        <p class="text-xs text-fg-2 font-light leading-relaxed">
+                            O resultado considera feriados nacionais, estaduais e municipais da cidade escolhida dentro desse intervalo.
+                        </p>
+                    </div>
+
+                    <div class="step-actions">
+                        <button id="btn-back-2" type="button" class="btn-back">
+                            <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                            <span>Voltar</span>
+                        </button>
+                        <button id="btn-next-2" type="button" class="btn-primary-pill">
+                            <span>Próximo</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Step 3: Suggestions (Hidden initially) -->
-                <div id="step-3" class="hidden space-y-8">
-                    <!-- Results -->
-                </div>
-            </div>
-        </main>
+                <!-- Step 3: Gerenciar Feriados (dinâmico) -->
+                <div id="step-3" class="wizard-step hidden"></div>
 
-            <!-- Sidebar Direito (desktop ≥ 1280px only) -->
+                <!-- Step 4: Sugestões e Roteiro (dinâmico) -->
+                <div id="step-4" class="wizard-step hidden"></div>
+            </main>
+
+            <!-- Sidebar Direito (shown only if real creative loads on desktop ≥ 1280px) -->
             <aside class="ad-sidebar ad-slot" data-ad-ready="false">
                 <div class="ad-sidebar-inner ad-card">
                     <span class="ad-label label-ui">Anúncio</span>
