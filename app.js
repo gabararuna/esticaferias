@@ -1,19 +1,39 @@
 import * as logic from './logic.js';
 
+const STEP_LABELS = ['Período', 'Feriados', 'Sugestões'];
+
 // --- Step Header ---
 function updateStepHeader(step) {
     [1, 2, 3].forEach(i => {
         const bar = document.getElementById(`bar-${i}`);
-        if (!bar) return;
-        bar.classList.toggle('active', i <= step);
+        if (bar) bar.classList.toggle('active', i <= step);
+
+        ['desktop', 'mobile'].forEach(scope => {
+            const topBarSeg = document.getElementById(`topbar-step-${scope}-${i}`);
+            if (!topBarSeg) return;
+            topBarSeg.classList.remove('is-done', 'is-active');
+            if (i < step) topBarSeg.classList.add('is-done');
+            else if (i === step) topBarSeg.classList.add('is-active');
+        });
     });
+
+    const labelText = step > 0 ? STEP_LABELS[step - 1] || '' : '';
+    const desktopWrap = document.getElementById('topbar-steps-desktop');
+    const mobileWrap = document.getElementById('topbar-steps-mobile');
+    const desktopLabel = document.getElementById('topbar-step-label-desktop');
+    const mobileLabel = document.getElementById('topbar-step-label-mobile');
+
+    if (desktopLabel) desktopLabel.textContent = labelText;
+    if (mobileLabel) mobileLabel.textContent = labelText;
+    if (desktopWrap) desktopWrap.classList.toggle('is-visible', step > 0);
+    if (mobileWrap) mobileWrap.classList.toggle('is-visible', step > 0);
 }
 
-function replayStepAnimation(el) {
+function replayStepAnimation(el, dir = 1) {
     if (!el) return;
-    el.classList.remove('step-enter');
+    el.classList.remove('step-enter', 'step-enter-forward', 'step-enter-backward', 'app-rise', 'app-rise-delay');
     void el.offsetWidth;
-    el.classList.add('step-enter');
+    el.classList.add(dir < 0 ? 'step-enter-backward' : 'step-enter-forward');
 }
 
 // --- Welcome Screen ---
@@ -21,22 +41,52 @@ function replayStepAnimation(el) {
     const screen = document.getElementById('welcome-screen');
     const cta = document.getElementById('welcome-cta');
     const appBody = document.getElementById('app-body');
+    const brandBtn = document.getElementById('topbar-brand-btn');
+    const appHeader = document.getElementById('app-header');
+    const step1 = document.getElementById('step-1');
 
     if (!screen || !cta || !appBody) return;
 
     cta.addEventListener('click', () => {
+        screen.classList.remove('slide-in');
         screen.classList.add('fade-out');
         setTimeout(() => {
             screen.style.display = 'none';
             appBody.classList.remove('app-body-hidden');
             appBody.classList.add('app-body-visible');
+            if (brandBtn) brandBtn.disabled = false;
             updateStepHeader(1);
-            replayStepAnimation(document.getElementById('step-1'));
+            if (appHeader) {
+                appHeader.classList.remove('app-rise');
+                void appHeader.offsetWidth;
+                appHeader.classList.add('app-rise');
+            }
+            if (step1) {
+                step1.classList.remove('step-enter', 'step-enter-forward', 'step-enter-backward', 'app-rise-delay');
+                void step1.offsetWidth;
+                step1.classList.add('app-rise-delay');
+            }
             if (typeof window.numeraInitAds === 'function') {
                 window.numeraInitAds(appBody);
             }
-        }, 420);
+        }, 240);
     });
+
+    if (brandBtn) {
+        brandBtn.addEventListener('click', () => {
+            if (brandBtn.disabled) return;
+            appBody.classList.add('app-body-hidden');
+            appBody.classList.remove('app-body-visible');
+            screen.classList.remove('fade-out');
+            screen.style.display = '';
+            screen.classList.remove('slide-in');
+            void screen.offsetWidth;
+            screen.classList.add('slide-in');
+            brandBtn.disabled = true;
+            updateStepHeader(0);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        });
+    }
 })();
 
 // --- Constants ---
@@ -294,7 +344,7 @@ function renderStep2() {
         document.getElementById('step-2').classList.add('hidden');
         const step1 = document.getElementById('step-1');
         step1.classList.remove('hidden');
-        replayStepAnimation(step1);
+        replayStepAnimation(step1, -1);
     };
 
     document.getElementById('btn-next-2').onclick = () => {
@@ -546,7 +596,7 @@ function renderStep3() {
         document.getElementById('step-3').classList.add('hidden');
         const step1 = document.getElementById('step-1');
         step1.classList.remove('hidden');
-        replayStepAnimation(step1);
+        replayStepAnimation(step1, -1);
     };
 
     if (window.lucide) window.lucide.createIcons();

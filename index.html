@@ -35,33 +35,39 @@
     <header class="glass-bar numera-topbar">
         <div class="numera-topbar-inner">
             <div class="topbar-left">
-                <a href="index.html" class="topbar-brand" aria-label="Estica Férias — Início">
+                <button type="button" id="topbar-brand-btn" disabled class="topbar-brand" aria-label="Estica Férias — Início">
                     <svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
                         <path d="M 34.52 11.78 Q 34.80 11.50 35.20 11.50 L 52.10 11.50 Q 52.50 11.50 52.50 11.90 L 52.50 28.80 Q 52.50 29.20 52.22 29.48 L 42.08 39.62 Q 41.80 39.90 41.80 39.50 L 41.80 22.60 Q 41.80 22.20 41.40 22.20 L 24.50 22.20 Q 24.10 22.20 24.38 21.92 Z" fill="currentColor" />
                         <path d="M 29.48 52.22 Q 29.20 52.50 28.80 52.50 L 11.90 52.50 Q 11.50 52.50 11.50 52.10 L 11.50 35.20 Q 11.50 34.80 11.78 34.52 L 21.92 24.38 Q 22.20 24.10 22.20 24.50 L 22.20 41.40 Q 22.20 41.80 22.60 41.80 L 39.50 41.80 Q 39.90 41.80 39.62 42.08 Z" fill="currentColor" />
                     </svg>
                     <span class="wordmark text-[17px]">Estica Férias</span>
-                </a>
+                </button>
                 <span class="topbar-divider" aria-hidden="true"></span>
                 <a href="https://gruponumera.com" target="_blank" rel="noopener noreferrer" class="topbar-endorsement">Por Numera</a>
             </div>
 
-            <nav class="topbar-nav-group" aria-label="Navegação principal">
-                <a href="index.html" class="nav-link active" aria-current="page">Calculadora</a>
-                <a href="metodologia.html" class="nav-link">Metodologia</a>
-                <a href="faq.html" class="nav-link">FAQ</a>
-            </nav>
-
-            <div class="flex items-center gap-2">
-                <button type="button" data-theme-toggle class="theme-toggle-btn" aria-label="Alternar tema">
-                    <span data-theme-icon></span>
-                    <span data-theme-label>Algodão</span>
-                </button>
-
-                <button type="button" id="mobile-menu-btn" class="mobile-menu-trigger" aria-label="Abrir menu" aria-expanded="false">
-                    <i data-lucide="menu" class="w-5 h-5"></i>
-                </button>
+            <div id="topbar-steps-desktop" class="topbar-steps-desktop">
+                <div class="topbar-step-bars" aria-hidden="true">
+                    <span id="topbar-step-desktop-1" class="topbar-step-bar"></span>
+                    <span id="topbar-step-desktop-2" class="topbar-step-bar"></span>
+                    <span id="topbar-step-desktop-3" class="topbar-step-bar"></span>
+                </div>
+                <span id="topbar-step-label-desktop" class="label-ui text-fg-3"></span>
             </div>
+
+            <button type="button" data-theme-toggle class="theme-toggle-btn" aria-label="Alternar tema">
+                <span data-theme-icon></span>
+                <span data-theme-label>Algodão</span>
+            </button>
+        </div>
+
+        <div id="topbar-steps-mobile" class="topbar-steps-mobile">
+            <div class="topbar-step-bars" aria-hidden="true">
+                <span id="topbar-step-mobile-1" class="topbar-step-bar"></span>
+                <span id="topbar-step-mobile-2" class="topbar-step-bar"></span>
+                <span id="topbar-step-mobile-3" class="topbar-step-bar"></span>
+            </div>
+            <span id="topbar-step-label-mobile" class="label-ui text-fg-3"></span>
         </div>
     </header>
 
@@ -72,7 +78,7 @@
         <!-- Content -->
         <div class="welcome-content">
             <div class="welcome-origin-mark" aria-hidden="true">
-                <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+                <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
                     <g class="origin-crosshair" stroke="currentColor" stroke-width="0.75">
                         <line x1="32" y1="6" x2="32" y2="58" stroke-dasharray="2 3" />
                         <line x1="6" y1="32" x2="58" y2="32" stroke-dasharray="2 3" />
@@ -240,19 +246,6 @@
             <a href="https://gruponumera.com" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-[11px] text-fg-3 hover:text-fg">gruponumera.com</a>
         </div>
     </footer>
-
-    <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu">
-        <button id="close-mobile-menu" type="button" class="mobile-close-btn" aria-label="Fechar menu">
-            <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-        <nav class="flex flex-col items-center gap-2" aria-label="Menu móvel">
-            <a href="index.html" class="mobile-nav-link active" aria-current="page">Calculadora</a>
-            <a href="metodologia.html" class="mobile-nav-link">Metodologia</a>
-            <a href="faq.html" class="mobile-nav-link">FAQ</a>
-            <a href="https://gruponumera.com" target="_blank" rel="noopener noreferrer" class="mobile-nav-link text-fg-3">Por Numera</a>
-        </nav>
-    </div>
 
     <!-- App Logic & Shell -->
     <script src="shell.js"></script>
