@@ -406,7 +406,7 @@ function renderStep3() {
                 <span>Voltar</span>
             </button>
             <button id="btn-next-3" type="button" class="btn-primary-pill">
-                <span>Ver sugestões</span>
+                <span>Montar melhor roteiro</span>
                 <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
             </button>
         </div>
@@ -679,7 +679,7 @@ function renderStep4() {
             </button>
             <button id="btn-restart" type="button" class="btn-primary-pill">
                 <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
-                <span>Nova simulação</span>
+                <span>Simular outro período</span>
             </button>
         </div>
     `;

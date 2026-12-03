@@ -1,5 +1,5 @@
 /* ============================================================================
-   Estica Férias — Numera Design System v1 (Mega Editorial Alignment)
+   Estica Férias: Numera Design System v1 (Mega Editorial Alignment)
    Built on numera-tokens.css (Ônix #0A0A09 & Algodão Cru #F4F3EF)
    ============================================================================ */
 
@@ -346,7 +346,7 @@ p {
 }
 
 /* ============================================================================
-   TOPBAR (.glass-bar) — Mega Clone
+   TOPBAR (.glass-bar): Mega Clone
    ============================================================================ */
 
 .numera-topbar {
@@ -638,7 +638,8 @@ p {
   font-weight: 300;
   color: rgb(var(--c-fg-2));
   line-height: 1.625;
-  max-width: 28rem;
+  max-width: 44ch;
+  text-wrap: pretty;
   margin-bottom: 2.5rem;
   animation: fadeIn 0.52s var(--ease-numera) 0.18s both;
 }
@@ -741,6 +742,8 @@ p {
   line-height: 1.18;
   letter-spacing: -0.02em;
   color: rgb(var(--c-fg));
+  max-width: 26ch;
+  text-wrap: balance;
   margin-bottom: 0.625rem;
 }
 
@@ -754,6 +757,8 @@ p {
   font-weight: 300;
   color: rgb(var(--c-fg-2));
   line-height: 1.6;
+  max-width: 54ch;
+  text-wrap: pretty;
   margin-bottom: 1.75rem;
 }
 
@@ -1291,7 +1296,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* ============================================================================
-   AD LAYOUT — Zero Empty Boxes Until Verified Painted Creative
+   AD LAYOUT: Zero Empty Boxes Until Verified Painted Creative
    ============================================================================ */
 
 .ads-layout-wrapper {

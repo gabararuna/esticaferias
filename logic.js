@@ -93,7 +93,7 @@ export const getCompleteHolidays = async (startDate, endDate, state, city, munic
     getFixedHolidays(year).forEach(h => addHol(h.date, h.name, "Nacional", h.facultativo));
     getMoveableHolidays(year).forEach(h => addHol(h.date, h.name, "Nacional (Móvel)", h.facultativo));
 
-    // ES: Nossa Senhora da Penha — Monday 8 days after Easter (Lei Estadual 11.010/2019)
+    // ES: Nossa Senhora da Penha (Monday 8 days after Easter, Lei Estadual 11.010/2019)
     if (state === 'ES') {
       const easter = getEaster(year);
       const penha = new Date(easter);
