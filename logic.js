@@ -195,26 +195,24 @@ export const calcGain = (start, length, hols, rests, maxDate) => {
   return { totalDays, actualStart, actualEnd };
 };
 
-export const getCltLengths = (saldo, selectedOps = []) => {
-  const has14 = selectedOps.some(op => op.length >= 14);
-  const count = selectedOps.length;
-  const opts = new Set();
+// CLT Art. 134 §1: até 3 períodos, cada um com no mínimo 5 dias e um deles com no mínimo 14.
+// Can `days` be split into exactly `parts` periods (≥5 each, one ≥14 if need14)?
+export const canSplit = (days, parts, need14) => {
+  if (parts === 0) return days === 0 && !need14;
+  return days >= 5 * parts + (need14 ? 9 : 0);
+};
 
-  if (count === 0) {
-    opts.add(saldo);
-    for (let i = 14; i <= saldo - 5; i++) opts.add(i);
-    for (let i = 5; i <= saldo - 14; i++) opts.add(i);
-  } else if (count === 1) {
-    if (has14 || saldo >= 14) opts.add(saldo);
-    if (has14) {
-      for (let i = 5; i <= saldo - 5; i++) opts.add(i);
-    } else {
-      for (let i = 14; i <= saldo - 5; i++) opts.add(i);
-      for (let i = 5; i <= saldo - 14; i++) opts.add(i);
-    }
-  } else if (count === 2) {
-    if (has14 || saldo >= 14) opts.add(saldo);
+// The 14-day rule only applies when the total balance can hold it (saldo proporcional < 14 is exempt).
+export const needs14 = (total, selectedOps = []) =>
+  total >= 14 && !selectedOps.some(op => op.length >= 14);
+
+export const getCltLengths = (saldo, selectedOps = [], periods = 3, total = saldo) => {
+  const left = periods - selectedOps.length;
+  if (left <= 0) return [];
+  const need14 = needs14(total, selectedOps);
+  const opts = [];
+  for (let l = 5; l <= saldo; l++) {
+    if (canSplit(saldo - l, left - 1, need14 && l < 14)) opts.push(l);
   }
-
-  return Array.from(opts).sort((a, b) => a - b);
+  return opts;
 };

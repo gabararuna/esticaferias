@@ -792,6 +792,11 @@ p {
   transform: scale(0.98);
 }
 
+.preset-pill:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .preset-pill.is-active {
   background: rgb(var(--c-accent));
   border-color: rgb(var(--c-accent));

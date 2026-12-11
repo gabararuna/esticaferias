@@ -137,6 +137,7 @@ const state = {
     activeHolidays: {},
     selectedOps: [],
     saldo: 30,
+    periods: 3,
     optionsVisible: 10
 };
 
@@ -270,6 +271,19 @@ function syncDaysUI(val) {
             partialWarning.classList.add('hidden');
         }
     }
+
+    syncPeriodsUI(val);
+}
+
+// Disable splits the balance can't satisfy (e.g. 3 periods need ≥24 days) and fall back to the largest valid one.
+function syncPeriodsUI(days) {
+    const fits = n => logic.canSplit(days, n, logic.needs14(days));
+    while (state.periods > 1 && !fits(state.periods)) state.periods--;
+    document.querySelectorAll('[data-periods-preset]').forEach(btn => {
+        const n = Number(btn.dataset.periodsPreset);
+        btn.disabled = !fits(n);
+        btn.classList.toggle('is-active', n === state.periods);
+    });
 }
 
 function setupEventListeners() {
@@ -284,6 +298,13 @@ function setupEventListeners() {
     document.querySelectorAll('[data-days-preset]').forEach(btn => {
         btn.addEventListener('click', () => {
             syncDaysUI(Number(btn.dataset.daysPreset));
+        });
+    });
+
+    document.querySelectorAll('[data-periods-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            state.periods = Number(btn.dataset.periodsPreset);
+            syncPeriodsUI(parseInt(daysRange.value, 10));
         });
     });
 
@@ -449,7 +470,7 @@ function renderStep4() {
     const container = document.getElementById('step-4');
 
     const rests = logic.getRestDays(state.config.start, state.config.end);
-    const lengths = logic.getCltLengths(state.saldo, state.selectedOps);
+    const lengths = logic.getCltLengths(state.saldo, state.selectedOps, state.periods, state.config.total);
 
     const options = [];
     let curr = new Date(state.config.start);
@@ -661,7 +682,7 @@ function renderStep4() {
                 <p class="text-sm font-light text-fg-2">
                     ${isDone
                         ? 'Todos os seus dias foram distribuídos com o maior ganho de descanso.'
-                        : 'Clique em uma opção abaixo para adicionar ao seu roteiro.'}
+                        : `Escolha o período ${state.selectedOps.length + 1} de ${state.periods}. Clique em uma opção para adicionar ao roteiro.`}
                 </p>
             </div>
             <div class="surface-panel px-4 py-2.5 text-right shrink-0">
