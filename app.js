@@ -138,6 +138,7 @@ const state = {
     selectedOps: [],
     saldo: 30,
     periods: 3,
+    months: [],
     optionsVisible: 10
 };
 
@@ -370,6 +371,7 @@ async function goToStep3() {
     state.config = { start: startInput, end: endInput, uf, city, total };
     state.saldo = total;
     state.selectedOps = [];
+    state.months = [];
 
     const hols = await logic.getCompleteHolidays(
         startInput, endInput, uf, city, state.data.municipalHolidays
@@ -509,14 +511,43 @@ function renderStep4() {
 
     options.sort((a, b) => b.efficiency - a.efficiency || b.gain - a.gain);
 
+    // Month filter: an option belongs to the month its requested leave starts in.
+    const monthOf = date => logic.toYmd(date).slice(0, 7);
+    const monthGain = {};
+    options.forEach(op => {
+        const m = monthOf(op.start);
+        monthGain[m] = Math.max(monthGain[m] ?? 0, op.gain);
+    });
+    state.months = state.months.filter(m => m in monthGain);
+    const filteredOps = state.months.length
+        ? options.filter(op => state.months.includes(monthOf(op.start)))
+        : options;
+
+    const monthCells = [];
+    for (let d = new Date(state.config.start.getFullYear(), state.config.start.getMonth(), 1); d <= state.config.end; d.setMonth(d.getMonth() + 1)) {
+        const key = monthOf(d);
+        const gain = monthGain[key];
+        const available = gain !== undefined;
+        const active = state.months.includes(key);
+        const name = d.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+        const short = d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
+        monthCells.push(`
+            <button type="button" class="preset-pill month-cell ${active ? 'is-active' : ''}" data-month="${key}" aria-pressed="${active}"
+                aria-label="${name}, ${available ? `até ${gain} dias extras` : 'sem opções'}" ${available ? '' : 'disabled'}>
+                <span>${short} ${key.slice(2, 4)}</span>
+                <span class="month-cell-gain num">${available ? `+${gain}` : '–'}</span>
+            </button>
+        `);
+    }
+
     const usedDays = state.config.total - state.saldo;
     const totalFolga = state.selectedOps.reduce((acc, op) => acc + op.total, 0);
     const totalGanhoExtra = Math.max(0, totalFolga - usedDays);
     const abonoDays = 30 - state.config.total;
     const isDone = state.saldo < 0.1;
 
-    const visibleOps = options.slice(0, state.optionsVisible);
-    const remaining = options.length - state.optionsVisible;
+    const visibleOps = filteredOps.slice(0, state.optionsVisible);
+    const remaining = filteredOps.length - state.optionsVisible;
     const hasMore = remaining > 0;
 
     const mainBodyHtml = isDone ? `
@@ -627,6 +658,17 @@ function renderStep4() {
                         `).join('')}
                     </div>
                 ` : ''}
+
+                ${options.length > 0 ? `
+                    <div class="p-5 surface-card">
+                        <div class="flex items-center justify-between gap-3 mb-3">
+                            <p id="months-label" class="label-ui text-fg-3">Em quais meses você quer sair?</p>
+                            <button id="btn-clear-months" type="button" class="month-clear" ${state.months.length ? '' : 'hidden'}>Limpar</button>
+                        </div>
+                        <div class="month-grid" role="group" aria-labelledby="months-label">${monthCells.join('')}</div>
+                        <p class="text-xs text-fg-3 font-light mt-3">O número é o máximo de dias extras para férias que começam no mês.</p>
+                    </div>
+                ` : ''}
             </div>
 
             <div class="lg:col-span-7">
@@ -708,7 +750,7 @@ function renderStep4() {
     container.querySelectorAll('.select-op').forEach(btn => {
         btn.onclick = () => {
             const idx = parseInt(btn.dataset.idx, 10);
-            const op = options[idx];
+            const op = filteredOps[idx];
             state.selectedOps.push(op);
             state.selectedOps.sort((a, b) => a.start - b.start);
             state.saldo -= op.length;
@@ -726,6 +768,26 @@ function renderStep4() {
             renderStep4();
         };
     });
+
+    const setMonths = (months, focusKey) => {
+        state.months = months;
+        state.optionsVisible = 10;
+        // Without this the whole step replays its entrance on every filter click.
+        container.classList.remove('step-enter-forward', 'step-enter-backward');
+        renderStep4();
+        // The re-render replaces the buttons, so hand keyboard focus back.
+        container.querySelector(`[data-month="${focusKey}"]`)?.focus({ preventScroll: true });
+    };
+
+    container.querySelectorAll('[data-month]').forEach(btn => {
+        btn.onclick = () => {
+            const m = btn.dataset.month;
+            setMonths(state.months.includes(m) ? state.months.filter(x => x !== m) : [...state.months, m], m);
+        };
+    });
+
+    const clearMonthsBtn = document.getElementById('btn-clear-months');
+    if (clearMonthsBtn) clearMonthsBtn.onclick = () => setMonths([], state.months[0]);
 
     const showMoreBtn = document.getElementById('btn-show-more');
     if (showMoreBtn) {
